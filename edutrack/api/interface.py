@@ -14,7 +14,7 @@ from functools import lru_cache
 
 from edutrack.config import artefatos, caminho, carregar_config, processados
 from edutrack.core.texto import titulo_pt
-from edutrack.normalize.normalize_skills import Normalizador
+from edutrack.normalize.normalize_skills import Normalizador, norm_preservando
 from edutrack.recommend.engine import NAO_RECOMENDAVEIS, NOMES_PERFIS, Base
 
 # Modelos da avaliação experimental: chave usada pela interface -> nome em avaliacao.json
@@ -254,7 +254,13 @@ def testar_termo(termo: str, limiar: float) -> dict:
             h = n.ont.habilidades[n.ont.sinonimos()[sin]]
             parecido = {"sinonimo": sin, "habilidade": h.nome, "escore": round(esc, 4)}
     rotulo = {"exata": "exata", "fuzzy": "aproximada", "nao_resolvido": "nao_resolvido"}[camada]
-    if camada == "exata":
+    # siglas ambíguas em português (IA, MES...) só valem em maiúsculas: o motivo precisa dizer isso
+    sigla = norm_preservando(termo, minusculas=False).strip().upper()
+    if camada == "exata" and alvo in n._mapa_cs and alvo not in n._mapa:
+        motivo = "sigla ambígua em português: só é reconhecida escrita em maiúsculas, como está cadastrada na ontologia"
+    elif not sid and sigla in n._mapa_cs:
+        motivo = f"sigla ambígua em português: só é reconhecida escrita em maiúsculas ({sigla})"
+    elif camada == "exata":
         motivo = "o termo, sem acentos e sem distinção de maiúsculas, é um sinônimo cadastrado na ontologia"
     elif camada == "fuzzy" and escore >= 1.0:
         motivo = "a forma compacta do termo (sem espaços e pontuação) coincide com a de um sinônimo"

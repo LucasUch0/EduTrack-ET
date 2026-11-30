@@ -218,7 +218,7 @@ export function initGraph() {
   el('tableBtn').addEventListener('click', () => { S.graphTabela = !S.graphTabela; aplicarModo(); });
 
   const foco = el('graphFocus');
-  foco.innerHTML = '<option value="">Rede completa (sem foco)</option>'
+  foco.innerHTML = '<option value="">Visão geral (competências mais pedidas)</option>'
     + `<optgroup label="Centralizar em uma disciplina">${GRADE.map((d) => `<option value="a:${esc(d.cod)}">${esc(d.nome)} (${d.periodo}º)</option>`).join('')}</optgroup>`
     + `<optgroup label="Centralizar em uma competência">${habilidades.slice().sort((a, b) => a.n.localeCompare(b.n, 'pt-BR')).map((h) => `<option value="m:${esc(h.n)}">${esc(h.n)}</option>`).join('')}</optgroup>`;
   foco.addEventListener('change', function () { focarGrafo(this.value); });

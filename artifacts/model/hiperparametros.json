@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-10-08T21:39:09+00:00",
+ "gerado_em": "2026-11-27T16:04:38+00:00",
  "semente": 42,
- "epocas": 33,
+ "epocas": 32,
  "hiperparametros": {
   "camadas": 2,
   "dim_oculta": 32,
@@ -20,8 +20,8 @@
   "decodificador_hibrido": true,
   "beta_inicial": 8.0
  },
- "beta_aprendido": 8.193794807748269,
- "arestas_ensina_usadas": 64,
+ "beta_aprendido": 8.21509822067238,
+ "arestas_ensina_usadas": 63,
  "ids_disciplina": [
   "ingles",
   "leitura_producao_textos",
@@ -135,7 +135,7 @@
   "negocios_processos"
  ],
  "modelo_padrao": "tfidf",
- "motivo_modelo_padrao": "R@5 no cenário de vínculos latentes: GNN híbrida 0.510 x TF-IDF 0.699",
- "perda_final": 0.69692,
- "segundos_treino": 0.2375694669999575
+ "motivo_modelo_padrao": "R@5 no cenário de vínculos latentes: GNN híbrida 0.518 x TF-IDF 0.706",
+ "perda_final": 0.64499,
+ "segundos_treino": 0.17989999998826534
 }

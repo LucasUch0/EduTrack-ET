@@ -41,7 +41,7 @@ function tabelaAvaliacao() {
   }
   el('avalLeitura').innerHTML = (t && g && c)
     ? `<p>O TF-IDF reencontrou a disciplina certa entre as cinco primeiras em ${pct(t['R@5'].media)} dos casos, contra ${pct(g['R@5'].media)} da GNN híbrida${p != null ? ` (teste de Wilcoxon, ${p < 0.001 ? 'p &lt; 0,001' : `p = ${num(p, 3)}`})` : ''}. A GNN superou as referências que só usam a estrutura, como a coocorrência (${pct(c['R@5'].media)}): ela aprende algo além da contagem de ligações.${estrutura}</p>`
-      + '<p>Por isso a aplicação ordena a trilha, por padrão, com o modelo que foi melhor na avaliação, e usa a GNN onde o texto não tem o que dizer: sugerir uma disciplina de apoio para competências que nenhuma ementa cita. A GNN pode ser escolhida em "Ajustes", na tela da trilha.</p>'
+      + '<p>A trilha em si é escolhida pelo que as ementas ensinam e as vagas pedem. O modelo de afinidade só desempata entre disciplinas de ganho igual: por padrão, o que foi melhor na avaliação. A GNN é usada onde o texto não tem o que dizer: sugerir uma disciplina de apoio para competências que nenhuma ementa cita. Ela também pode ser escolhida para desempatar em "Ajustes", na tela da trilha.</p>'
     : '<p>Métricas indisponíveis nesta execução.</p>';
 }
 
@@ -67,8 +67,8 @@ export function renderSobre() {
   el('aboutPpc').textContent = `PPC ${PPC.codigo} · ${periodos} · ${discs}`;
   el('aboutExtracao').textContent = `${c.oficiais} com programa oficial · ${c.referencia} com ementa de referência`;
   el('aboutVagas').textContent = `${COLETA.aceitas} vagas de TI de ${COLETA.filtro} · coleta de ${dataCurta(COLETA.data)}`;
-  el('aboutSkills').textContent = `${habilidades.length} competências · ${CATEGORIAS.length} áreas · ${(nz.sinonimos || 0).toLocaleString('pt-BR')} sinônimos · limiar ${num(nz.limiar || 0.87)}`;
-  el('aboutModelo').textContent = 'GraphSAGE heterogêneo em NumPy, comparado ao TF-IDF e a referências estruturais';
+  el('aboutSkills').textContent = `${habilidades.length} competências · ${CATEGORIAS.length} categorias · ${(nz.sinonimos || 0).toLocaleString('pt-BR')} sinônimos · limiar ${num(nz.limiar || 0.87)}`;
+  el('aboutModelo').textContent = `${MODELO_PADRAO === 'tfidf' ? 'TF-IDF' : 'GNN híbrida'} (padrão, para desempate); GraphSAGE heterogêneo em NumPy como comparação e para disciplinas de apoio`;
   const cob = nz.cobertura || {};
   el('comoCob').textContent = cob.cobertura
     ? `${br((100 * cob.cobertura).toFixed(1))}% dos termos técnicos das vagas foram reconhecidos (${cob.termos_resolvidos} de ${cob.termos_elegiveis}; meta de 85%).`

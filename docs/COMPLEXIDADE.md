@@ -1,6 +1,6 @@
 # Complexidade das rotinas de normalização e de montagem do grafo (RNF04)
 
-Notação: *n* = caracteres de um texto; *S* = formas de busca do dicionário exato (1.193 nesta versão: nomes e sinônimos das 76 habilidades, sem repetição); *ℓ* = comprimento do maior
+Notação: *n* = caracteres de um texto; *S* = formas de busca do dicionário exato (1.192 nesta versão: nomes e sinônimos das 76 habilidades, sem repetição); *ℓ* = comprimento do maior
 sinônimo; *c* = termos candidatos de um texto; *B* = sinônimos no bloco de comparação da camada aproximada;
 *D*, *H*, *J* = disciplinas, habilidades e vagas; *k_j* = habilidades da vaga *j*; *E* = arestas; *T* = palavras do corpus;
 *F* = vocabulário do TF-IDF; *r* = dimensão da SVD.

@@ -3,31 +3,31 @@
  "etapas": [
   {
    "etapa": "extracao_ppc",
-   "duracao_s": 7.4734,
-   "cpu_s": 7.2599,
-   "nucleos_logicos": 2,
-   "uso_medio_cpu": 0.4857,
-   "energia_kwh": 3.102289085356598e-05,
-   "co2_g": 0.0011943812978622904,
+   "duracao_s": 4.4032,
+   "cpu_s": 4.375,
+   "nucleos_logicos": 12,
+   "uso_medio_cpu": 0.0828,
+   "energia_kwh": 1.8684780604999367e-05,
+   "co2_g": 0.0007193640532924756,
    "potencia_nucleo_w": 15.0,
    "fator_kgco2_kwh": 0.0385,
-   "plataforma": "Linux x86_64"
+   "plataforma": "Windows AMD64"
   },
   {
    "etapa": "normalizacao",
-   "duracao_s": 0.7017,
-   "cpu_s": 0.6973,
-   "nucleos_logicos": 2,
-   "uso_medio_cpu": 0.4969,
-   "energia_kwh": 2.978186177851395e-06,
-   "co2_g": 0.00011466016784727871,
+   "duracao_s": 0.8814,
+   "cpu_s": 0.8594,
+   "nucleos_logicos": 12,
+   "uso_medio_cpu": 0.0813,
+   "energia_kwh": 3.6719250409026548e-06,
+   "co2_g": 0.00014136911407475222,
    "potencia_nucleo_w": 15.0,
    "fator_kgco2_kwh": 0.0385,
-   "plataforma": "Linux x86_64"
+   "plataforma": "Windows AMD64"
   }
  ],
- "total_energia_kwh": 3.400107703141737e-05,
- "total_energia_wh": 0.03400107703141737,
- "total_co2_g": 0.0013090414657095692,
- "total_duracao_s": 8.1751
+ "total_energia_kwh": 2.2356705645902022e-05,
+ "total_energia_wh": 0.022356705645902024,
+ "total_co2_g": 0.0008607331673672277,
+ "total_duracao_s": 5.2846
 }

@@ -15,7 +15,10 @@ Definições
   Empates são desfeitos pela afinidade do modelo (GNN ou TF-IDF) com as
   lacunas ainda abertas. Uma disciplina só entra se seus pré-requisitos já
   foram cursados ou estão antes dela na trilha (RN03); se a melhor candidata
-  estiver bloqueada, os pré-requisitos faltantes entram primeiro.
+  estiver bloqueada, os pré-requisitos faltantes entram primeiro — desde que ela
+  ainda traga alguma habilidade além das que esses pré-requisitos já ensinam.
+  Depois de ordenada, a trilha não mantém disciplina sem habilidade nova que
+  não seja pré-requisito de outra: ela sai e a vaga volta para a próxima candidata.
 * Habilidades complementares: lacunas que nenhuma disciplina do PPC ensina;
   para cada uma, a GNN indica a disciplina de maior afinidade como apoio, desde
   que corroborada pelo mercado (a disciplina ensina uma habilidade que as vagas
@@ -182,37 +185,42 @@ class Base:
             lat = sum(p * A[self.idx_d[d], self.idx_s[s]] for s, p in abertas.items() if s not in self.ensina[d] and s in self.idx_s)
             return exp, lat
 
-        trilha, motivos = [], {}
-        abertas = dict(aberta)
-        while len(trilha) < k:
-            restantes = [d for d in candidatas if d not in trilha]
-            if not restantes:
-                break
-            melhor = max(restantes, key=lambda d: (ganho(d, abertas), -self.disciplina[d]["periodo"]))
-            if ganho(melhor, abertas)[0] <= 0:
-                break
-            faltam = [p for p in self._prereqs_faltantes(melhor, set(cursadas) | set(trilha))]
-            if len(faltam) + 1 > k - len(trilha):  # a cadeia não cabe na trilha: candidata descartada (RN03)
-                candidatas.remove(melhor)
-                continue
-            for p in faltam:
-                if len(trilha) < k and p not in trilha:
-                    trilha.append(p)
-                    motivos[p] = f"pré-requisito de {titulo_pt(self.disciplina[melhor]['nome'])}"
-                    for s in self.ensina.get(p, ()):
+        def completar(trilha: list[str], candidatas: list[str]) -> list[str]:
+            """Acrescenta disciplinas à trilha, gulosamente, até k passos ou até acabar o ganho."""
+            candidatas = list(candidatas)
+            abertas = {s: p for s, p in aberta.items() if s not in self.habilidades_de(trilha)}
+            while len(trilha) < k:
+                restantes = [d for d in candidatas if d not in trilha]
+                if not restantes:
+                    break
+                melhor = max(restantes, key=lambda d: (ganho(d, abertas), -self.disciplina[d]["periodo"]))
+                if ganho(melhor, abertas)[0] <= 0:
+                    break
+                faltam = self._prereqs_faltantes(melhor, set(cursadas) | set(trilha))
+                # A cadeia precisa caber (RN03) e a candidata precisa trazer algo além do que os próprios
+                # pré-requisitos já ensinam; senão ela entraria na trilha sem acrescentar nada.
+                da_cadeia = self.habilidades_de(faltam)
+                if len(faltam) + 1 > k - len(trilha) or not any(s not in da_cadeia for s in abertas if s in self.ensina[melhor]):
+                    candidatas.remove(melhor)
+                    continue
+                for d in (*faltam, melhor):
+                    trilha.append(d)
+                    for s in self.ensina.get(d, ()):
                         abertas.pop(s, None)
-            if len(trilha) >= k:
-                break
-            if all(p in trilha or p in cursadas for p in self.requisitos.get(melhor, ())):
-                trilha.append(melhor)
-                for s in self.ensina[melhor]:
-                    abertas.pop(s, None)
-            else:  # pré-requisito sem espaço na trilha: não recomendar (RN03)
-                candidatas.remove(melhor)
+            return trilha
 
         # A escolha é gulosa (maior ganho primeiro), mas o estudante cursa em outra ordem:
-        # exibe pré-requisitos antes e, entre as livres, o período mais cedo do PPC.
-        trilha = self._ordem_cursavel(trilha)
+        # exibe pré-requisitos antes e, entre as livres, o período mais cedo do PPC. Reordenada, uma
+        # disciplina pode ficar sem nada novo (o que ensina já veio de passos anteriores); se ela também
+        # não é pré-requisito de outra da trilha, sai, e a vaga volta para a próxima candidata.
+        trilha, descartadas = [], set()
+        while True:
+            trilha = self._ordem_cursavel(completar(trilha, [d for d in candidatas if d not in descartadas]))
+            sobram = self._redundantes(trilha, aberta)
+            trilha = [d for d in trilha if d not in sobram]  # nenhuma delas é pré-requisito das que ficam
+            if sobram <= descartadas:  # nada novo a descartar (inclui sobram vazio): a trilha está pronta
+                break
+            descartadas |= sobram
 
         # detalhamento
         cobertas_total = set()
@@ -223,6 +231,14 @@ class Base:
             latentes = sorted(((s, float(A[self.idx_d[d], self.idx_s[s]])) for s in aberta
                                if s not in self.ensina.get(d, ()) and s in self.idx_s), key=lambda x: -x[1] * aberta[x[0]])[:3]
             info = self.disciplina[d]
+            # cita a disciplina da trilha que pede esta diretamente (não a do fim da cadeia)
+            dependente = next((x for x in trilha if d in self.requisitos.get(x, ())), None)
+            if hs:
+                motivo = f"ensina {len(hs)} competência{'s' if len(hs) > 1 else ''} que as vagas pedem e você ainda não tem"
+            elif dependente:
+                motivo = f"pré-requisito de {titulo_pt(self.disciplina[dependente]['nome'])}"
+            else:  # não ocorre depois de _redundantes; mantido para o contrato da API
+                motivo = "o que ela ensina já vem dos passos anteriores"
             itens.append({
                 "ordem": pos,
                 "disciplina": d,
@@ -233,8 +249,7 @@ class Base:
                                           "evidencia": self.evidencias.get((d, s), [])} for s in hs],
                 "ganho_aderencia": round(self.aderencia(set(hs), w), 4),
                 "afinidades_latentes": [{"id": s, "nome": self.nome_skill(s), "afinidade": round(a, 4)} for s, a in latentes],
-                "motivo": motivos.get(d) or (f"ensina {len(hs)} competência{'s' if len(hs) > 1 else ''} que as vagas pedem "
-                                             f"e você ainda não tem" if hs else "completa a sequência da trilha"),
+                "motivo": motivo,
                 "pre_requisitos": sorted(self.requisitos.get(d, ())),
             })
 
@@ -320,6 +335,24 @@ class Base:
             ordem.append(d)
             restantes.remove(d)
         return ordem
+
+    def _redundantes(self, trilha: list[str], aberta: dict) -> set:
+        """Disciplinas da trilha (já ordenada) que não trazem competência nova e não são pré-requisito
+        de nenhuma outra da trilha. Repete até estabilizar: sem a dependente, um pré-requisito sem
+        ganho próprio também passa a sobrar."""
+        sobram = set()
+        while True:
+            vistas, novas = set(), set()
+            ficam = [d for d in trilha if d not in sobram]
+            exigidas = set().union(*(self.requisitos.get(x, set()) for x in ficam)) if ficam else set()
+            for d in ficam:
+                hs = {s for s in self.ensina.get(d, ()) if s in aberta} - vistas
+                vistas |= hs
+                if not hs and d not in exigidas:
+                    novas.add(d)
+            if not novas:
+                return sobram
+            sobram |= novas
 
     def _prereqs_faltantes(self, d: str, disponiveis: set) -> list[str]:
         """Pré-requisitos ainda não cumpridos, em ordem topológica (os mais básicos primeiro)."""

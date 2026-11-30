@@ -21,7 +21,7 @@
 | Período da coleta | 08/10/2026, das 19:22 às 19:42 (UTC) |
 | Volume | 288 requisições HTTP com intervalo de 1,5 s; 761 anúncios listados em 54 termos de busca mais 19 termos amplos; 91 anúncios com título de TI tiveram o texto coletado |
 | Procedimento | `scripts/coleta_navegador.js`, executado em uma aba do navegador no domínio do portal, porque o ambiente de construção não tinha acesso direto ao site. `edutrack/collect/scrape_talent.py` reproduz o mesmo procedimento em Python |
-| Filtros | Manaus/AM (RN04); duplicatas por URL e por (título, empresa) (RF05); funções não técnicas pelo título (vendas, RH etc.); pelo menos 2 habilidades técnicas, ou 1 com título de TI. Resultado: 67 vagas (`data/processed/vagas.json`, motivos em `vagas_descartadas.json`) |
+| Filtros | Manaus/AM (RN04); duplicatas por URL e por (título, empresa) (RF05); funções não técnicas pelo título (vendas, RH etc.); pelo menos 2 habilidades técnicas, ou 1 com título de TI. Resultado: 65 vagas (`data/processed/vagas.json`, motivos em `vagas_descartadas.json`) |
 | Dados pessoais | E-mails, telefones e links são removidos na ingestão (RF41). Nomes próprios de recrutadores não são detectados automaticamente; nenhum foi encontrado na revisão desta amostra, e o texto completo só é usado para extrair habilidades |
 | Base legal | Anúncios publicados por pessoas jurídicas para divulgação ampla. O tratamento considera a finalidade, a boa-fé e o interesse público que justificaram a publicação (LGPD, art. 7º, § 3º), observa finalidade e minimização (art. 6º, I e III) e não envolve dados de candidatos |
 

@@ -35,15 +35,23 @@ export function lacunasDoPerfil() {
   }));
 }
 
-/** A vaga em que o estudante já tem a maior parte dos requisitos (empate: a que pede mais coisas). */
+/** Competências reconhecidas que uma vaga precisa pedir para concorrer a "mais compatível":
+ *  com 1 ou 2 requisitos, 100% sai fácil demais e não diz nada sobre o perfil. */
+export const REQUISITOS_MINIMOS = 3;
+
+/** A vaga em que o estudante já tem a maior parte dos requisitos, entre as que pedem ao menos
+ *  REQUISITOS_MINIMOS competências (se nenhuma pede tanto, entre todas); empate: mais requisitos atendidos.
+ *  Sem nenhum requisito em comum, não há vaga compatível (null). */
 export function vagaMaisCompativel(dom) {
+  const comRequisitos = vagas.filter((v) => v.skills.length >= REQUISITOS_MINIMOS);
+  const base = comRequisitos.length ? comRequisitos : vagas.filter((v) => v.skills.length);
   let melhor = null;
-  vagas.forEach((v) => {
-    if (!v.skills.length) return;
-    const p = v.skills.filter((s) => dom.has(s)).length / v.skills.length;
-    if (!melhor || p > melhor.p || (p === melhor.p && v.skills.length > melhor.v.skills.length)) melhor = { v, p };
+  base.forEach((v) => {
+    const tem = v.skills.filter((s) => dom.has(s)).length;
+    const p = tem / v.skills.length;
+    if (!melhor || p > melhor.p || (p === melhor.p && tem > melhor.tem)) melhor = { v, p, tem, total: v.skills.length };
   });
-  return melhor;
+  return melhor && melhor.tem > 0 ? melhor : null;
 }
 
 export function vagasAoAlcance(dom) {

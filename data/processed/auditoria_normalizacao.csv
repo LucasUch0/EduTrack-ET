@@ -375,7 +375,6 @@ disciplina,paradigmas_linguagens,imperativo,,nao_resolvido,0.0,,147,157
 disciplina,paradigmas_linguagens,orientado a objetos,poo,exata,1.0,orientado a objetos,159,178
 disciplina,paradigmas_linguagens,funcional e lógico,,nao_resolvido,0.0,,180,198
 disciplina,paradigmas_linguagens,linguagens Script,paradigmas,exata,1.0,linguagens script,213,230
-disciplina,paradigmas_linguagens,robótica,automacao_industrial,exata,1.0,robotica,243,251
 disciplina,desenvolvimento_sistemas_2,Desenvolvimento de Sistemas,dev_software,exata,1.0,desenvolvimento de sistemas,0,27
 disciplina,desenvolvimento_sistemas_2,Desenvolvimento de sistemas,dev_software,exata,1.0,desenvolvimento de sistemas,32,59
 disciplina,desenvolvimento_sistemas_2,projeto,,nao_resolvido,0.0,,73,80
@@ -400,7 +399,6 @@ disciplina,optativa,Optativa,,nao_resolvido,0.0,,0,8
 vaga,534436222584555494,GOVERNANÇA DE TI,itsm,exata,1.0,governanca de ti,20,36
 vaga,534436222584555494,Sobre,,nao_resolvido,0.0,,38,43
 vaga,534436222584555494,Sobre o Bradesco,,nao_resolvido,0.0,,45,61
-vaga,534436222584555494,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,168,195
 vaga,534436222584555494,com pioneirismo e inovação,,nao_resolvido,0.0,,247,273
 vaga,534436222584555494,Sobre a oportunidade,,nao_resolvido,0.0,,432,452
 vaga,534436222584555494,Governança de TI,itsm,exata,1.0,governanca de ti,465,481
@@ -439,7 +437,6 @@ vaga,534436222584555494,a Unibrad,,nao_resolvido,0.0,,3242,3251
 vaga,534436222584555494,Mães,,nao_resolvido,0.0,,3547,3551
 vaga,534436240248211430,ENGENHARIA DE SOFTWARE,processos_software,exata,1.0,engenharia de software,23,45
 vaga,534436240248211430,Sobre o Bradesco,,nao_resolvido,0.0,,47,63
-vaga,534436240248211430,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,170,197
 vaga,534436240248211430,com pioneirismo e inovação,,nao_resolvido,0.0,,249,275
 vaga,534436240248211430,Sobre a oportunidade,,nao_resolvido,0.0,,434,454
 vaga,534436240248211430,levantamento de requisitos,eng_requisitos,exata,1.0,levantamento de requisitos,503,529
@@ -477,7 +474,6 @@ vaga,534436240248211430,Mães,,nao_resolvido,0.0,,2907,2911
 vaga,534436256328648678,DESENVOLVEDORA,dev_software,exata,1.0,desenvolvedora,7,21
 vaga,534436256328648678,JAVA,java,exata,1.0,java,22,26
 vaga,534436256328648678,Sobre o Bradesco,,nao_resolvido,0.0,,31,47
-vaga,534436256328648678,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,154,181
 vaga,534436256328648678,com pioneirismo e inovação,,nao_resolvido,0.0,,233,259
 vaga,534436256328648678,Sobre a oportunidade,,nao_resolvido,0.0,,418,438
 vaga,534436256328648678,levantamento de requisitos,eng_requisitos,exata,1.0,levantamento de requisitos,487,513
@@ -544,7 +540,6 @@ vaga,534436256328648678,a Unibrad,,nao_resolvido,0.0,,2750,2759
 vaga,534436256328648678,Mães,,nao_resolvido,0.0,,3055,3059
 vaga,534436334936983526,PESSOA GERENTE DE SISTEMAS,,nao_resolvido,0.0,,0,26
 vaga,534436334936983526,Sobre o Bradesco,,nao_resolvido,0.0,,28,44
-vaga,534436334936983526,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,151,178
 vaga,534436334936983526,com pioneirismo e inovação,,nao_resolvido,0.0,,230,256
 vaga,534436334936983526,Sobre a oportunidade,,nao_resolvido,0.0,,415,435
 vaga,534436334936983526,Governança de TI,itsm,exata,1.0,governanca de ti,448,464
@@ -583,7 +578,6 @@ vaga,534436334936983526,Mães,,nao_resolvido,0.0,,3133,3137
 vaga,534436349629761510,DESENVOLVEDORA,dev_software,exata,1.0,desenvolvedora,7,21
 vaga,534436349629761510,FULL-STACK,desenvolvimento_web,exata,1.0,full stack,22,32
 vaga,534436349629761510,Sobre o Bradesco,,nao_resolvido,0.0,,37,53
-vaga,534436349629761510,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,160,187
 vaga,534436349629761510,com pioneirismo e inovação,,nao_resolvido,0.0,,239,265
 vaga,534436349629761510,Sobre a oportunidade,,nao_resolvido,0.0,,424,444
 vaga,534436349629761510,levantamento de requisitos,eng_requisitos,exata,1.0,levantamento de requisitos,493,519
@@ -723,7 +717,6 @@ vaga,534436370336450534,Levantar riscos técnicos,,nao_resolvido,0.0,,3848,3872
 vaga,534436370336450534,Propor melhorias de processos,,nao_resolvido,0.0,,4894,4923
 vaga,534436479961925606,PESSOA TECH LEAD,,nao_resolvido,0.0,,0,16
 vaga,534436479961925606,Sobre o Bradesco,,nao_resolvido,0.0,,18,34
-vaga,534436479961925606,desenvolvimento sustentável,sustentabilidade,exata,1.0,desenvolvimento sustentavel,141,168
 vaga,534436479961925606,com pioneirismo e inovação,,nao_resolvido,0.0,,220,246
 vaga,534436479961925606,Sobre a oportunidade,,nao_resolvido,0.0,,405,425
 vaga,534436479961925606,levantamento de requisitos,eng_requisitos,exata,1.0,levantamento de requisitos,474,500
@@ -855,7 +848,7 @@ vaga,549156536381283993,CNC,automacao_industrial,exata,1.0,cnc,2033,2036
 vaga,549156536381283993,como,,nao_resolvido,0.0,,2110,2114
 vaga,549156536381283993,furadeiras,,nao_resolvido,0.0,,2116,2126
 vaga,549156536381283993,retíficas,,nao_resolvido,0.0,,2128,2137
-vaga,549156536381283993,solda,sistemas_embarcados,exata,1.0,solda,2139,2144
+vaga,549156536381283993,solda e serras,,nao_resolvido,0.0,,2139,2153
 vaga,549156536381283993,Realizar setup de máquinas,,nao_resolvido,0.0,,2155,2181
 vaga,549156536381283993,TPM,,nao_resolvido,0.0,,2432,2435
 vaga,549156536381283993,Manutenção Produtiva Total,,nao_resolvido,0.0,,2437,2463
@@ -1009,7 +1002,7 @@ vaga,602336054802655777,operadores,,nao_resolvido,0.0,,1190,1200
 vaga,602336054802655777,técnicos,,nao_resolvido,0.0,,1202,1210
 vaga,602336054802655777,eletrônicos,sistemas_embarcados,exata,1.0,eletronicos,1315,1326
 vaga,602336054802655777,Realizar Manutenções Preventivas,,nao_resolvido,0.0,,1486,1518
-vaga,602336054802655777,chamados,itsm,exata,1.0,chamados,1811,1819
+vaga,602336054802655777,chamados,suporte_tecnico,exata,1.0,chamados,1811,1819
 vaga,602336054802655777,registros,,nao_resolvido,0.0,,1821,1830
 vaga,602336054802655777,Cargo,,nao_resolvido,0.0,,2175,2180
 vaga,602336054802655777,Tipo de Contrato,,nao_resolvido,0.0,,2216,2232
@@ -1025,7 +1018,7 @@ vaga,602336054802655777,Eletrônica,sistemas_embarcados,exata,1.0,eletronica,243
 vaga,602336054802655777,Elétrica ou Eletrotécnica,,nao_resolvido,0.0,,2442,2467
 vaga,602336054802655777,Cursos voltados a área,,nao_resolvido,0.0,,2469,2491
 vaga,603973782784516025,Descrição,,nao_resolvido,0.0,,59,68
-vaga,603973782784516025,chamados,itsm,exata,1.0,chamados,136,144
+vaga,603973782784516025,chamados,suporte_tecnico,exata,1.0,chamados,136,144
 vaga,603973782784516025,incidentes,,nao_resolvido,0.0,,146,156
 vaga,603973782784516025,ITSM,itsm,exata,1.0,itsm,239,243
 vaga,603973782784516025,gerenciamento de serviços de TI,itsm,exata,1.0,gerenciamento de servicos de ti,245,276
@@ -1047,7 +1040,6 @@ vaga,603973782784516025,Impressoras,suporte_tecnico,exata,1.0,impressoras,1007,1
 vaga,603973782784516025,Instalação,,nao_resolvido,0.0,,1019,1029
 vaga,603973782784516025,Instalação,,nao_resolvido,0.0,,1069,1079
 vaga,603973782784516025,Instalação,,nao_resolvido,0.0,,1119,1129
-vaga,603973782784516025,eletrônico,sistemas_embarcados,exata,1.0,eletronico,1193,1203
 vaga,603973782784516025,redes,redes,exata,1.0,redes,1228,1233
 vaga,603973782784516025,Cabeamento estruturado,redes,exata,1.0,cabeamento estruturado,1235,1257
 vaga,603973782784516025,Certificação Opcional,,nao_resolvido,0.0,,1259,1280
@@ -1081,7 +1073,7 @@ vaga,608938468182983140,etc,,nao_resolvido,0.0,,939,942
 vaga,608938468182983140,Sistemas/Softwares,,nao_resolvido,0.0,,947,965
 vaga,608938468182983140,Gestão de acesso,,nao_resolvido,0.0,,967,983
 vaga,608938468182983140,Apoio ao usuário,,nao_resolvido,0.0,,984,1000
-vaga,608938468182983140,chamados,itsm,exata,1.0,chamados,1030,1038
+vaga,608938468182983140,chamados,suporte_tecnico,exata,1.0,chamados,1030,1038
 vaga,608938468182983140,Infraestrutura de TI,,nao_resolvido,0.0,,1039,1059
 vaga,608938468182983140,Redes de computadores,redes,exata,1.0,redes de computadores,1060,1081
 vaga,608938468182983140,AD,windows_server,exata,1.0,AD,1083,1085
@@ -1126,7 +1118,8 @@ vaga,613998475476993467,Client Ownership,,nao_resolvido,0.0,,541,557
 vaga,613998475476993467,Lead client onboarding,,nao_resolvido,0.0,,666,688
 vaga,613998475476993467,scoping calls,,nao_resolvido,0.0,,690,703
 vaga,613998475476993467,and technical review meetings,,nao_resolvido,0.0,,705,734
-vaga,613998475476993467,SLA,itsm,exata,1.0,sla,821,824
+vaga,613998475476993467,Manage SLA commitments,,nao_resolvido,0.0,,814,836
+vaga,613998475476993467,SLA,,nao_resolvido,0.0,,821,824
 vaga,613998475476993467,report on delivery status,,nao_resolvido,0.0,,838,863
 vaga,613998475476993467,Project & Ticket Management,,nao_resolvido,0.0,,1005,1032
 vaga,613998475476993467,ServiceNow,itsm,exata,1.0,servicenow,1072,1082
@@ -1327,8 +1320,8 @@ vaga,626665958102204944,conectividade,,nao_resolvido,0.0,,1061,1074
 vaga,626665958102204944,campanhas,,nao_resolvido,0.0,,1076,1085
 vaga,626665958102204944,Identificar bugs e anomalias,,nao_resolvido,0.0,,1088,1116
 vaga,626665958102204944,escalonamento,sistemas_operacionais,exata,1.0,escalonamento,1149,1162
-vaga,626665958102204944,chamados,itsm,exata,1.0,chamados,1183,1191
-vaga,626665958102204944,SLA,itsm,exata,1.0,sla,1273,1276
+vaga,626665958102204944,chamados,suporte_tecnico,exata,1.0,chamados,1183,1191
+vaga,626665958102204944,SLA,,nao_resolvido,0.0,,1273,1276
 vaga,626665958102204944,documentação técnica,comunicacao,exata,1.0,documentacao tecnica,1341,1361
 vaga,626665958102204944,Hard Skills,,nao_resolvido,0.0,,1386,1397
 vaga,626665958102204944,essenciais,,nao_resolvido,0.0,,1399,1409
@@ -1472,7 +1465,6 @@ vaga,628298686206051329,CNH categoria B,,nao_resolvido,0.0,,1304,1319
 vaga,628298686206051329,Excel,office,exata,1.0,excel,1406,1411
 vaga,628298686206051329,Acompanhar indicadores de produtividade,,nao_resolvido,0.0,,1542,1581
 vaga,628298686206051329,qualidade e prazo,,nao_resolvido,0.0,,1583,1600
-vaga,628298686206051329,SLAs,itsm,exata,1.0,slas,1629,1633
 vaga,628298686206051329,veículos e EPIs,,nao_resolvido,0.0,,1769,1784
 vaga,628298686206051329,relatórios gerenciais,bi,exata,1.0,relatorios gerenciais,1909,1930
 vaga,629358026817346763,Node.js,nodejs,exata,1.0,node.js,12,19
@@ -1825,7 +1817,7 @@ vaga,633863868214673921,Docker,containers,exata,1.0,docker,1065,1071
 vaga,633863868214673921,Jenkins,devops,exata,1.0,jenkins,1074,1081
 vaga,633863868214673921,integração de sistemas,api_rest,exata,1.0,integracao de sistemas,1151,1173
 vaga,633863868214673921,Desejáveis,,nao_resolvido,0.0,,1188,1198
-vaga,633863868214673921,robótica,automacao_industrial,exata,1.0,robotica,1218,1226
+vaga,633863868214673921,robótica,,nao_resolvido,0.0,,1218,1226
 vaga,633863868214673921,CLP,automacao_industrial,exata,1.0,clp,1240,1243
 vaga,633863868214673921,automação industrial,automacao_industrial,exata,1.0,automacao industrial,1246,1266
 vaga,633863868214673921,AutoCAD,,nao_resolvido,0.0,,1285,1292
@@ -1836,36 +1828,6 @@ vaga,633863868214673921,Diferencial,,nao_resolvido,0.0,,1528,1539
 vaga,633863868214673921,pesquisa científica,metodologia_pesquisa,exata,1.0,pesquisa cientifica,1580,1599
 vaga,633863868214673921,Idioma,,nao_resolvido,0.0,,1656,1662
 vaga,633863868214673921,Inglês intermediário,ingles,exata,1.0,ingles intermediario,1665,1685
-vaga,634362680502717851,?? Local de atuação,,nao_resolvido,0.0,,98,117
-vaga,634362680502717851,Vargem Grande,,nao_resolvido,0.0,,119,132
-vaga,634362680502717851,necessário disponibilidade para viagens,,nao_resolvido,0.0,,155,194
-vaga,634362680502717851,?? Horário,,nao_resolvido,0.0,,196,206
-vaga,634362680502717851,Segunda a sexta-feira,,nao_resolvido,0.0,,208,229
-vaga,634362680502717851,das 08h00 às 17h48,,nao_resolvido,0.0,,231,249
-vaga,634362680502717851,1h de almoço,,nao_resolvido,0.0,,251,263
-vaga,634362680502717851,?? Contratação CLT,,nao_resolvido,0.0,,313,331
-vaga,634362680502717851,?? Salário,,nao_resolvido,0.0,,332,342
-vaga,634362680502717851,VA,,nao_resolvido,0.0,,355,357
-vaga,634362680502717851,VR,,nao_resolvido,0.0,,368,370
-vaga,634362680502717851,VT,,nao_resolvido,0.0,,380,382
-vaga,634362680502717851,Vale transporte,,nao_resolvido,0.0,,384,399
-vaga,634362680502717851,?? Atividades,,nao_resolvido,0.0,,400,413
-vaga,634362680502717851,chamados,itsm,exata,1.0,chamados,432,440
-vaga,634362680502717851,eletrônicos,sistemas_embarcados,exata,1.0,eletronicos,495,506
-vaga,634362680502717851,Curso Técnico completo,,nao_resolvido,0.0,,594,616
-vaga,634362680502717851,Registro no CFT,,nao_resolvido,0.0,,619,634
-vaga,634362680502717851,CNH válida,,nao_resolvido,0.0,,637,647
-vaga,634362680502717851,Local de trabalho,,nao_resolvido,0.0,,689,706
-vaga,634362680502717851,Manaus,,nao_resolvido,0.0,,708,714
-vaga,634362680502717851,AM,,nao_resolvido,0.0,,716,718
-vaga,634362680502717851,Efetivo – CLT,,nao_resolvido,0.0,,750,763
-vaga,634362680502717851,Jornada,,nao_resolvido,0.0,,764,771
-vaga,634362680502717851,Período Integral,,nao_resolvido,0.0,,773,789
-vaga,634362680502717851,Área e especialização profissional,,nao_resolvido,0.0,,790,824
-vaga,634362680502717851,Construção,,nao_resolvido,0.0,,826,836
-vaga,634362680502717851,Nível hierárquico,,nao_resolvido,0.0,,885,902
-vaga,634362680502717851,Operacional,,nao_resolvido,0.0,,904,915
-vaga,634362680502717851,HABILIDADES,,nao_resolvido,0.0,,916,927
 vaga,634407696626942465,ELETRONICO,sistemas_embarcados,exata,1.0,eletronico,8,18
 vaga,634407696626942465,Eletrônico,sistemas_embarcados,exata,1.0,eletronico,46,56
 vaga,634407696626942465,Manutenção preventiva e corretiva,,nao_resolvido,0.0,,94,127
@@ -1904,7 +1866,7 @@ vaga,634532484242211329,assessores,,nao_resolvido,0.0,,567,577
 vaga,634532484242211329,etc,,nao_resolvido,0.0,,579,582
 vaga,634532484242211329,Registro,,nao_resolvido,0.0,,586,594
 vaga,634532484242211329,microinformática,suporte_tecnico,exata,1.0,microinformatica,634,650
-vaga,634532484242211329,chamados,itsm,exata,1.0,chamados,737,745
+vaga,634532484242211329,chamados,suporte_tecnico,exata,1.0,chamados,737,745
 vaga,634532484242211329,Instalação,,nao_resolvido,0.0,,839,849
 vaga,634532484242211329,Controle de ativos,,nao_resolvido,0.0,,907,925
 vaga,634532484242211329,Execução de backups,,nao_resolvido,0.0,,971,990
@@ -1989,7 +1951,7 @@ vaga,635461381259595181,impressoras,suporte_tecnico,exata,1.0,impressoras,126,13
 vaga,635461381259595181,periféricos,suporte_tecnico,exata,1.0,perifericos,140,151
 vaga,635461381259595181,sistemas operacionais,sistemas_operacionais,exata,1.0,sistemas operacionais,246,267
 vaga,635461381259595181,Realizar abertura,,nao_resolvido,0.0,,351,368
-vaga,635461381259595181,chamados,itsm,exata,1.0,chamados,403,411
+vaga,635461381259595181,chamados,suporte_tecnico,exata,1.0,chamados,403,411
 vaga,635461381259595181,Cargo,,nao_resolvido,0.0,,671,676
 vaga,635461381259595181,Técnico de Suporte,,nao_resolvido,0.0,,678,696
 vaga,635461381259595181,Tipo de Contrato,,nao_resolvido,0.0,,697,713
@@ -2005,47 +1967,6 @@ vaga,635461381259595181,contabilidade ou áreas correlatas,,nao_resolvido,0.0,,9
 vaga,635461381259595181,sistemas operacionais,sistemas_operacionais,exata,1.0,sistemas operacionais,974,995
 vaga,635461381259595181,Boa comunicação,comunicacao,exata,1.0,boa comunicacao,997,1012
 vaga,635461381259595181,atendimento ao usuário,suporte_tecnico,exata,1.0,atendimento ao usuario,1031,1053
-vaga,635758404691888007,Supervisor de Infraestrutura,,nao_resolvido,0.0,,0,28
-vaga,635758404691888007,Missão do Cargo,,nao_resolvido,0.0,,33,48
-vaga,635758404691888007,e Qualificações,,nao_resolvido,0.0,,185,200
-vaga,635758404691888007,Obrigatórios,,nao_resolvido,0.0,,213,225
-vaga,635758404691888007,Escolaridade,,nao_resolvido,0.0,,227,239
-vaga,635758404691888007,Engenharia Mecânica,,nao_resolvido,0.0,,290,309
-vaga,635758404691888007,CREA ATIVO,,nao_resolvido,0.0,,349,359
-vaga,635758404691888007,ATIVO,,nao_resolvido,0.0,,354,359
-vaga,635758404691888007,Experiência,,nao_resolvido,0.0,,360,371
-vaga,635758404691888007,Sólida experiência,,nao_resolvido,0.0,,373,391
-vaga,635758404691888007,acima de 6 anos,,nao_resolvido,0.0,,393,408
-vaga,635758404691888007,Técnicos,,nao_resolvido,0.0,,504,512
-vaga,635758404691888007,avançado em instalações elétricas,,nao_resolvido,0.0,,522,555
-vaga,635758404691888007,HVAC,,nao_resolvido,0.0,,557,561
-vaga,635758404691888007,hidráulica,,nao_resolvido,0.0,,563,573
-vaga,635758404691888007,automação predial,,nao_resolvido,0.0,,575,592
-vaga,635758404691888007,Gestão,,nao_resolvido,0.0,,639,645
-vaga,635758404691888007,liderança de equipes técnicas,,nao_resolvido,0.0,,663,692
-vaga,635758404691888007,/ Desejáveis,,nao_resolvido,0.0,,785,797
-vaga,635758404691888007,Registro ativo no CREA,,nao_resolvido,0.0,,800,822
-vaga,635758404691888007,CMMS,,nao_resolvido,0.0,,936,940
-vaga,635758404691888007,gestão de projetos,gestao_projetos,exata,1.0,gestao de projetos,944,962
-vaga,635758404691888007,eficiência energética,sustentabilidade,exata,1.0,eficiencia energetica,975,996
-vaga,635758404691888007,Inglês,ingles,exata,1.0,ingles,1024,1030
-vaga,635758404691888007,Responsabilidades e Atribuições,,nao_resolvido,0.0,,1058,1089
-vaga,635758404691888007,Gestão da Manutenção,,nao_resolvido,0.0,,1091,1111
-vaga,635758404691888007,elétrica,,nao_resolvido,0.0,,1204,1212
-vaga,635758404691888007,HVAC,,nao_resolvido,0.0,,1214,1218
-vaga,635758404691888007,HVAC/climatização,,nao_resolvido,0.0,,1214,1231
-vaga,635758404691888007,hidráulica,,nao_resolvido,0.0,,1233,1243
-vaga,635758404691888007,mecânica e automação,,nao_resolvido,0.0,,1245,1265
-vaga,635758404691888007,Liderança de Equipes,,nao_resolvido,0.0,,1269,1289
-vaga,635758404691888007,Conformidade & Qualidade,,nao_resolvido,0.0,,1471,1495
-vaga,635758404691888007,KPIs,negocios_processos,exata,1.0,kpis,1626,1630
-vaga,635758404691888007,acompanhando indicadores de disponibilidade,,nao_resolvido,0.0,,1677,1720
-vaga,635758404691888007,KPIs,negocios_processos,exata,1.0,kpis,1722,1726
-vaga,635758404691888007,SLAs,itsm,exata,1.0,slas,1727,1731
-vaga,635758404691888007,água,,nao_resolvido,0.0,,1770,1774
-vaga,635758404691888007,energia,,nao_resolvido,0.0,,1776,1783
-vaga,635758404691888007,Melhoria Contínua,negocios_processos,exata,1.0,melhoria continua,1787,1804
-vaga,635758404691888007,conduzindo projetos de modernização,,nao_resolvido,0.0,,1847,1882
 vaga,636490112470025796,Somos a Âmbar Energia,,nao_resolvido,0.0,,35,56
 vaga,636490112470025796,No nosso portfólio,,nao_resolvido,0.0,,519,537
 vaga,636490112470025796,temos unidades hidrelétricas,,nao_resolvido,0.0,,539,567
@@ -2204,7 +2125,7 @@ vaga,636864750778058837,?? Horário,,nao_resolvido,0.0,,166,176
 vaga,636864750778058837,Segunda a sexta-feira,,nao_resolvido,0.0,,178,199
 vaga,636864750778058837,das 08h30 as 17h30,,nao_resolvido,0.0,,201,219
 vaga,636864750778058837,Responsabilidades e Atribuições,,nao_resolvido,0.0,,220,251
-vaga,636864750778058837,chamados,itsm,exata,1.0,chamados,260,268
+vaga,636864750778058837,chamados,suporte_tecnico,exata,1.0,chamados,260,268
 vaga,636864750778058837,IBM,,nao_resolvido,0.0,,324,327
 vaga,636864750778058837,Realizar instalação,,nao_resolvido,0.0,,329,348
 vaga,636864750778058837,manutenção,,nao_resolvido,0.0,,350,360
@@ -2214,12 +2135,12 @@ vaga,636864750778058837,periféricos,suporte_tecnico,exata,1.0,perifericos,461,4
 vaga,636864750778058837,desktops,,nao_resolvido,0.0,,474,482
 vaga,636864750778058837,notebooks,,nao_resolvido,0.0,,484,493
 vaga,636864750778058837,impressoras,suporte_tecnico,exata,1.0,impressoras,495,506
-vaga,636864750778058837,SLAs,itsm,exata,1.0,slas,568,572
-vaga,636864750778058837,chamados,itsm,exata,1.0,chamados,598,606
+vaga,636864750778058837,Cumprir os SLAs contratados,,nao_resolvido,0.0,,557,584
+vaga,636864750778058837,chamados,suporte_tecnico,exata,1.0,chamados,598,606
 vaga,636864750778058837,Identificar necessidade de peça,,nao_resolvido,0.0,,643,674
 vaga,636864750778058837,Qualificações e Requisitos,,nao_resolvido,0.0,,752,778
 vaga,636864750778058837,Disponibilidade para deslocamentos,,nao_resolvido,0.0,,853,887
-vaga,636864750778058837,chamados,itsm,exata,1.0,chamados,918,926
+vaga,636864750778058837,chamados,suporte_tecnico,exata,1.0,chamados,918,926
 vaga,636864750778058837,conforme necessidade da operação,,nao_resolvido,0.0,,994,1026
 vaga,636864750778058837,Remuneração e Benefícios,,nao_resolvido,0.0,,1028,1052
 vaga,636864750778058837,Salário,,nao_resolvido,0.0,,1055,1062
@@ -2442,8 +2363,6 @@ vaga,637616827394950976,A combinar,,nao_resolvido,0.0,,1027,1037
 vaga,637616827394950976,Cargo,,nao_resolvido,0.0,,1038,1043
 vaga,637616827394950976,Estagiário,,nao_resolvido,0.0,,1045,1055
 vaga,637616827394950976,Empresa,,nao_resolvido,0.0,,1056,1063
-vaga,637616827394950976,Ramo,,nao_resolvido,0.0,,1124,1128
-vaga,637616827394950976,Eletrônica,sistemas_embarcados,exata,1.0,eletronica,1130,1140
 vaga,637616827394950976,EJ,,nao_resolvido,0.0,,1179,1181
 vaga,638350441503983848,Desenvolvedor,dev_software,exata,1.0,desenvolvedor,0,13
 vaga,638350441503983848,Software QAAutomation,,nao_resolvido,0.0,,31,52
@@ -2567,8 +2486,8 @@ vaga,638653000574241738,TOTVS Protheus,erp_sistemas,exata,1.0,totvs protheus,339
 vaga,638653000574241738,administração,,nao_resolvido,0.0,,355,368
 vaga,638653000574241738,sustentação e evolução,,nao_resolvido,0.0,,370,392
 vaga,638653000574241738,Codificação,dev_software,exata,1.0,codificacao,396,407
-vaga,638653000574241738,ADVPL,abap,exata,1.0,advpl,411,416
-vaga,638653000574241738,TLPP,,nao_resolvido,0.0,,420,424
+vaga,638653000574241738,ADVPL,erp_sistemas,exata,1.0,advpl,411,416
+vaga,638653000574241738,TLPP,erp_sistemas,exata,1.0,tlpp,420,424
 vaga,638653000574241738,desenvolvimento de software,dev_software,exata,1.0,desenvolvimento de software,452,479
 vaga,638653000574241738,integrações e melhorias sistêmicas,,nao_resolvido,0.0,,481,515
 vaga,638653000574241738,metodologias ágeis,metodos_ageis,exata,1.0,metodologias ageis,534,552
@@ -2589,7 +2508,7 @@ vaga,638653000574241738,Sistemas de Informação,,nao_resolvido,0.0,,989,1011
 vaga,638653000574241738,Governança de TI,itsm,exata,1.0,governanca de ti,1013,1029
 vaga,638653000574241738,Engenharia de Software,processos_software,exata,1.0,engenharia de software,1031,1053
 vaga,638653000574241738,indicadores de desempenho,negocios_processos,exata,1.0,indicadores de desempenho,1222,1247
-vaga,638653000574241738,SLAs,itsm,exata,1.0,slas,1249,1253
+vaga,638653000574241738,SLAs,,nao_resolvido,0.0,,1249,1253
 vaga,638653000574241738,gestão de demandas,,nao_resolvido,0.0,,1255,1273
 vaga,638653000574241738,melhoria contínua,negocios_processos,exata,1.0,melhoria continua,1357,1374
 vaga,638653000574241738,Principais Atividades,,nao_resolvido,0.0,,1425,1446
@@ -2866,7 +2785,7 @@ vaga,640242591833660118,storage,,nao_resolvido,0.0,,290,297
 vaga,640242591833660118,banco de dados,sgbd,exata,1.0,banco de dados,299,313
 vaga,640242591833660118,nuvem,cloud,exata,1.0,nuvem,328,333
 vaga,640242591833660118,Coordenar parceiros,,nao_resolvido,0.0,,415,434
-vaga,640242591833660118,SLAs,itsm,exata,1.0,slas,489,493
+vaga,640242591833660118,acompanhando SLAs e entregas,,nao_resolvido,0.0,,476,504
 vaga,640242591833660118,segurança da informação,seguranca_informacao,exata,1.0,seguranca da informacao,624,647
 vaga,640242591833660118,governança de TI,itsm,exata,1.0,governanca de ti,676,692
 vaga,640242591833660118,documentação técnica,comunicacao,exata,1.0,documentacao tecnica,764,784
@@ -2897,7 +2816,7 @@ vaga,640242602402257622,banco de dados,sgbd,exata,1.0,banco de dados,213,227
 vaga,640242602402257622,servidores,,nao_resolvido,0.0,,229,239
 vaga,640242602402257622,redes,redes,exata,1.0,redes,241,246
 vaga,640242602402257622,infraestrutura e integrações,,nao_resolvido,0.0,,248,276
-vaga,640242602402257622,chamados,itsm,exata,1.0,chamados,324,332
+vaga,640242602402257622,chamados,suporte_tecnico,exata,1.0,chamados,324,332
 vaga,640242602402257622,PLC,automacao_industrial,exata,1.0,plc,639,642
 vaga,640242602402257622,manutenção,,nao_resolvido,0.0,,644,654
 vaga,640242602402257622,filas,estruturas_dados,exata,1.0,filas,723,728
@@ -3024,7 +2943,6 @@ vaga,640516576220152261,PostgreSQL,sgbd,exata,1.0,postgresql,253,263
 vaga,640516576220152261,seja proativo,,nao_resolvido,0.0,,368,381
 vaga,640516576220152261,desenvolvimento de software,dev_software,exata,1.0,desenvolvimento de software,476,503
 vaga,640516576220152261,metodologias ágeis,metodos_ageis,exata,1.0,metodologias ageis,515,533
-vaga,640516576220152261,eletrônico,sistemas_embarcados,exata,1.0,eletronico,572,582
 vaga,640516576220152261,automação comercial e bancária,,nao_resolvido,0.0,,584,614
 vaga,640516576220152261,código limpo,arquitetura_software,exata,1.0,codigo limpo,725,737
 vaga,640516576220152261,regras de negócio,eng_requisitos,exata,1.0,regras de negocio,787,804
@@ -3328,7 +3246,7 @@ vaga,640646248599719820,Grafana,devops,exata,1.0,grafana,6801,6808
 vaga,640646248599719820,Kibana e QlikSense,,nao_resolvido,0.0,,6810,6828
 vaga,640646248599719820,QlikSense,bi,fuzzy,1.0,qlik sense,6819,6828
 vaga,640646248599719820,Automação de Alertas,,nao_resolvido,0.0,,6831,6851
-vaga,640646248599719820,chamados,itsm,exata,1.0,chamados,6939,6947
+vaga,640646248599719820,chamados,suporte_tecnico,exata,1.0,chamados,6939,6947
 vaga,640646248599719820,ITSM,itsm,exata,1.0,itsm,6981,6985
 vaga,640646248599719820,Acompanhamento Proativo,,nao_resolvido,0.0,,6988,7011
 vaga,640646248599719820,servidores,,nao_resolvido,0.0,,7054,7064
@@ -3411,7 +3329,6 @@ vaga,640646394898874900,nível 1,suporte_tecnico,exata,1.0,nivel 1,368,375
 vaga,640646394898874900,entregando sistemas térmicos,,nao_resolvido,0.0,,399,427
 vaga,640646394898874900,powertrain,,nao_resolvido,0.0,,429,439
 vaga,640646394898874900,mobilidade,,nao_resolvido,0.0,,441,451
-vaga,640646394898874900,eletrônicos,sistemas_embarcados,exata,1.0,eletronicos,469,480
 vaga,640646394898874900,Eletrificação,,nao_resolvido,0.0,,576,589
 vaga,640646394898874900,Conectividade,,nao_resolvido,0.0,,591,604
 vaga,640646394898874900,Segurança Avançada,,nao_resolvido,0.0,,606,624
@@ -3436,7 +3353,7 @@ vaga,640646394898874900,notebooks,,nao_resolvido,0.0,,1813,1822
 vaga,640646394898874900,impressoras,suporte_tecnico,exata,1.0,impressoras,1824,1835
 vaga,640646394898874900,periféricos,suporte_tecnico,exata,1.0,perifericos,1845,1856
 vaga,640646394898874900,✔ Atender,,nao_resolvido,0.0,,1860,1869
-vaga,640646394898874900,chamados,itsm,exata,1.0,chamados,1894,1902
+vaga,640646394898874900,chamados,suporte_tecnico,exata,1.0,chamados,1894,1902
 vaga,640646394898874900,Service Desk,suporte_tecnico,exata,1.0,service desk,1929,1941
 vaga,640646394898874900,grupos,,nao_resolvido,0.0,,1977,1983
 vaga,640646394898874900,acessos e permissões,,nao_resolvido,0.0,,1985,2005

@@ -3,19 +3,19 @@
  "etapas": [
   {
    "etapa": "avaliacao_experimental",
-   "duracao_s": 153.9654,
-   "cpu_s": 163.7408,
-   "nucleos_logicos": 2,
-   "uso_medio_cpu": 0.5317,
-   "energia_kwh": 0.000698184663544138,
-   "co2_g": 0.026880109546449312,
+   "duracao_s": 129.7289,
+   "cpu_s": 127.1875,
+   "nucleos_logicos": 12,
+   "uso_medio_cpu": 0.0817,
+   "energia_kwh": 0.0005433712575886113,
+   "co2_g": 0.020919793417161534,
    "potencia_nucleo_w": 15.0,
    "fator_kgco2_kwh": 0.0385,
-   "plataforma": "Linux x86_64"
+   "plataforma": "Windows AMD64"
   }
  ],
- "total_energia_kwh": 0.000698184663544138,
- "total_energia_wh": 0.698184663544138,
- "total_co2_g": 0.026880109546449312,
- "total_duracao_s": 153.9654
+ "total_energia_kwh": 0.0005433712575886113,
+ "total_energia_wh": 0.5433712575886113,
+ "total_co2_g": 0.020919793417161534,
+ "total_duracao_s": 129.7289
 }

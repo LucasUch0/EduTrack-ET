@@ -7,6 +7,15 @@ import { esc, pct } from './ui.js';
 
 const el = (id) => document.getElementById(id);
 
+const PRE = 'pré-requisito de ';
+/** Por que o passo está na trilha, em frase completa: o serviço manda só um motivo curto
+ *  ("pré-requisito de X"), que montado como "É " + motivo virava frases sem sentido. */
+export function porqueDoPasso(p) {
+  if (p.novas.length) return `Você aprende: ${p.novas.map((h) => h.nome).join(', ')}.`;
+  if (p.motivo && p.motivo.startsWith(PRE)) return `Necessária para chegar a ${p.motivo.slice(PRE.length)}.`;
+  return 'Não traz competência nova: o que ela ensina já vem dos passos anteriores.';
+}
+
 const LINHA = 34;
 const TOPO = 44;
 const X_DISC = 330;
@@ -41,8 +50,8 @@ function desenhar(T, comps) {
   }));
 
   const discs = T.passos.map((p, i) => {
-    const traz = p.novas.map((h) => h.nome).join(', ') || p.motivo;
-    return `<g class="tg-n tg-d" data-d="${i}" tabindex="0" role="img" aria-label="${esc(`Passo ${i + 1}: ${p.d.nome}. Traz ${traz}.`)}">`
+    const traz = p.novas.length ? `Traz ${p.novas.map((h) => h.nome).join(', ')}.` : porqueDoPasso(p);
+    return `<g class="tg-n tg-d" data-d="${i}" tabindex="0" role="img" aria-label="${esc(`Passo ${i + 1}: ${p.d.nome}. ${traz}`)}">`
       + `<title>${esc(p.d.nome)}</title>`
       + `<circle cx="${X_DISC}" cy="${yD(i)}" r="7"/>`
       + `<text x="${X_DISC - 16}" y="${yD(i) + 4}" text-anchor="end"><tspan class="tg-num">${i + 1}.</tspan> ${esc(curto(p.d.nome))}</text></g>`;
@@ -71,7 +80,7 @@ function tabela(T) {
       acumulada += p.ganho;
       // data-rotulo: no celular cada linha vira um cartão com o nome da coluna antes do valor
       return `<tr><td class="mono" data-rotulo="Passo">${i + 1}</td><td style="font-weight:600" data-rotulo="Disciplina">${esc(p.d.nome)}</td>`
-        + `<td style="color:var(--ink-2)" data-rotulo="O que você aprende">${p.novas.length ? p.novas.map((h) => `${esc(h.nome)} (${pct(h.demanda)})`).join(', ') : `É ${esc(p.motivo)}`}</td>`
+        + `<td style="color:var(--ink-2)" data-rotulo="O que você aprende">${p.novas.length ? p.novas.map((h) => `${esc(h.nome)} (${pct(h.demanda)})`).join(', ') : esc(porqueDoPasso(p))}</td>`
         + `<td class="mono" data-rotulo="Sua cobertura depois">${pct(acumulada)}</td></tr>`;
     }).join('')
     + '</tbody></table>';

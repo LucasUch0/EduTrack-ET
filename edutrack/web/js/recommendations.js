@@ -1,6 +1,6 @@
 // Etapa 3 — trilha formativa calculada pelo serviço: geração, resultado e exportação (RF29–RF31, RF36, RF37).
 
-import { DX } from './catalog.js';
+import { DX, GRADE } from './catalog.js';
 import { PPC, COLETA, METRICAS, PERFIS, MODELOS, K_PADRAO, modeloEfetivo } from './config.js';
 import { S, salvarProgresso } from './state.js';
 import { pedirTrilha } from './servico.js';
@@ -9,7 +9,7 @@ import { esc, br, dataCurta, toast, vazio, pct, num } from './ui.js';
 import { openDisc, openSkill } from './details.js';
 import { tornarAcionavel } from './accessibility.js';
 import { baixar, paraCsv, hojeArq } from './export.js';
-import { renderGrafoTrilha, initGrafoTrilha } from './trailgraph.js';
+import { renderGrafoTrilha, initGrafoTrilha, porqueDoPasso } from './trailgraph.js';
 
 const el = (id) => document.getElementById(id);
 
@@ -58,6 +58,16 @@ function deResposta(r, ms, msServidor, modelo) {
   };
 }
 
+/** A avaliação do método é apresentada sempre com k = 5, independentemente do tamanho da trilha:
+ *  ela mede o método de afinidade, não esta trilha, e mudar de 4 para 8 "em 10" ao trocar o tamanho confundia. */
+const K_AVALIACAO = 5;
+
+/** Abaixo disto, os percentuais de uma área dizem pouco (2 anúncios já passam de 30%). */
+const POUCAS_VAGAS = 20;
+
+/** Rótulo do método para quem lê o CSV, em vez da chave interna ("tfidf"). */
+const NOME_METODO = { tfidf: 'Comparação de textos (TF-IDF)', gnn: 'Rede neural de grafos (GNN, experimental)' };
+
 function metricasDoModelo(chave, k) {
   const m = (METRICAS.cenarios || {}).texto_mascarado || {};
   const x = m[chave];
@@ -70,17 +80,27 @@ export function renderTrilha() {
   if (!T) return;
   const efetivo = T.modeloUsado || modeloEfetivo(T.modelo);
   const outro = efetivo === 'gnn' ? 'tfidf' : 'gnn';
-  const m = metricasDoModelo(efetivo, T.k);
-  const mo = metricasDoModelo(outro, T.k);
+  const m = metricasDoModelo(efetivo, K_AVALIACAO);
+  const mo = metricasDoModelo(outro, K_AVALIACAO);
 
   el('triTempo').textContent = `${T.msServidor != null ? (T.msServidor < 1 ? '< 1' : Math.round(T.msServidor)) : Math.round(T.ms)} ms`;
-  const metodo = T.modelo === 'auto' ? '' : ` Escolhidas pela ${MODELOS[T.modelo] ? MODELOS[T.modelo].curto : efetivo}.`;
+  const metodo = T.modelo === 'auto' ? '' : ` Empates decididos pela ${MODELOS[T.modelo] ? MODELOS[T.modelo].curto : efetivo}.`;
   el('triSub').textContent = `As disciplinas que mais aproximam você ${alvoDaDemanda(T)}, na ordem em que dá para cursá-las.${metodo}`;
   const n = T.passos.length;
+  const todas = T.perfil === 'todos' || !T.perfilNome;
+  const deQue = todas ? 'do mercado' : alvoDaDemanda(T);
+  const restantes = GRADE.filter((d) => !S.picks.includes(d.cod)).length;
   el('resTit').textContent = n
-    ? `Com ${n === 1 ? 'esta disciplina' : `estas ${n} disciplinas`}, sua cobertura do mercado vai de ${pct(T.antes)} para ${pct(T.depois)}`
-    : 'Nenhuma disciplina do curso cobre o que falta para esta área';
-  el('resM').textContent = `Cobertura é quanto do que ${T.vagas} vagas pedem você já sabe. Cursando o curso inteiro, o máximo é ${pct(T.teto)}.`;
+    ? `Com ${n === 1 ? 'esta disciplina' : `estas ${n} disciplinas`}, sua cobertura ${deQue} vai de ${pct(T.antes)} para ${pct(T.depois)}`
+    : (restantes ? `Nenhuma das disciplinas que faltam aumenta sua cobertura ${deQue}` : 'Você já marcou todas as disciplinas da lista');
+  const totalVagas = PERFIS.todos ? PERFIS.todos.vagas : T.vagas;
+  el('resM').textContent = [
+    `Cobertura é quanto do que ${T.vagas} vagas pedem você já sabe. Cursando o curso inteiro, o máximo é ${pct(T.teto)}.`,
+    // a etapa 2 compara com todas as vagas: sem este aviso, "hoje" parecia contradizer o número de lá
+    todas ? '' : `Na etapa 2, a cobertura considera todas as ${totalVagas} vagas; aqui, só as ${T.vagas} desta área.`,
+    T.vagas < POUCAS_VAGAS ? 'São poucas vagas: use os percentuais como indício, não como ranking.' : '',
+    n && n < T.k ? `A trilha tem ${n} das ${T.k} disciplinas pedidas: as outras que faltam não acrescentam competências pedidas por estas vagas ou têm pré-requisitos que não cabem na trilha.` : ''
+  ].filter(Boolean).join(' ');
 
   // uma barra só, em camadas: hoje ⊂ depois da trilha ⊂ máximo com o curso todo
   const w = (v) => `${Math.round(v * 100)}%`;
@@ -97,27 +117,32 @@ export function renderTrilha() {
   el('rank').innerHTML = n ? T.passos.map((p, i) => {
     const d = p.d;
     acumulada += p.ganho;
-    const porque = p.novas.length
-      ? `Você aprende: ${p.novas.map((h) => h.nome).join(', ')}.`
-      : `É ${p.motivo}.`;
-    const pre = p.pre.length
-      ? `<div class="pre">Pré-requisito: ${esc(p.pre.map((c) => {
+    const porque = porqueDoPasso(p);
+    const preTexto = p.pre.length
+      ? `Pré-requisito: ${p.pre.map((c) => {
         const passo = T.passos.findIndex((x) => x.d.cod === c);
         return (DX[c] ? DX[c].nome : c) + (S.picks.includes(c) ? ' (você já fez)' : (passo >= 0 ? ` (passo ${passo + 1})` : ''));
-      }).join(', '))}</div>`
+      }).join(', ')}.`
       : '';
-    const destaque = p.ganho === maior && p.ganho > 0 && n > 1 ? ' <span class="tag tag-mint">maior impacto</span>' : '';
-    return `<div class="rk rk-clk" role="button" data-disc="${esc(d.cod)}" aria-label="${esc(`Passo ${i + 1}: ${d.nome}, ${d.periodo}º período. ${porque} Sua cobertura vai a ${pct(acumulada)}. Abrir detalhes.`)}"><span class="ps">${i + 1}</span>`
+    const pre = preTexto ? `<div class="pre">${esc(preTexto)}</div>` : '';
+    const ehMaior = p.ganho === maior && p.ganho > 0 && n > 1;
+    const destaque = ehMaior ? ' <span class="tag tag-mint">maior impacto</span>' : '';
+    // o aria-label substitui o conteúdo da linha: leva também o selo e os pré-requisitos
+    const rotulo = `Passo ${i + 1}: ${d.nome}, ${d.periodo}º período${ehMaior ? ', maior impacto' : ''}. ${porque} ${preTexto} Sua cobertura vai a ${pct(acumulada)}. Abrir detalhes.`;
+    return `<div class="rk rk-clk" role="button" data-disc="${esc(d.cod)}" aria-label="${esc(rotulo.replace(/\s+/g, ' '))}"><span class="ps">${i + 1}</span>`
       + `<div><div class="nm2">${esc(d.nome)} <span class="per-lbl">${d.periodo}º período</span>${destaque}</div>`
       + `<div class="wy">${esc(porque)}</div>${pre}</div>`
       + `<div class="scb"><div class="n">${pct(acumulada)}</div><div class="t">sua cobertura</div></div></div>`;
-  }).join('') : vazio('ok', 'Nada a recomendar no curso', 'As disciplinas que faltam não ensinam o que as vagas desta área pedem. Veja abaixo o que aprender por fora.');
+  }).join('') : (restantes
+    ? vazio('ok', 'Nada a recomendar no curso', `As disciplinas que faltam não ensinam o que ${todas ? 'estas vagas pedem' : 'as vagas desta área pedem'}. Veja abaixo o que aprender por fora.`)
+    : vazio('ok', 'Nada a recomendar no curso', 'Você já marcou todas as disciplinas da lista. O que falta só se aprende por fora: veja abaixo.'));
 
   el('complHost').innerHTML = T.complementares.length
     ? '<div class="panel"><div class="panel-head"><div><h2>Não ensinadas no curso</h2><p>As vagas pedem, mas nenhuma disciplina ensina: vale aprender por fora (cursos, projetos, estágio)</p></div></div><div class="panel-body">'
       + T.complementares.slice(0, 5).map((c) => {
         const ap = c.apoio;
-        return `<div class="rk rk-out rk-clk" role="button" data-sk="${esc(c.nome)}" aria-label="${esc(`${c.nome}: pedida em ${pct(c.demanda)} das vagas. Abrir detalhes.`)}">`
+        const apoioTexto = ap ? ` A IA sugere começar por ${ap.nome} (sugestão ainda não validada por professores).` : '';
+        return `<div class="rk rk-out rk-clk" role="button" data-sk="${esc(c.nome)}" aria-label="${esc(`${c.nome}: pedida em ${pct(c.demanda)} das vagas.${apoioTexto} Abrir detalhes.`)}">`
           + `<div><div class="nm2">${esc(c.nome)}</div>`
           + (ap ? `<div class="wy">A IA sugere começar por ${esc(ap.nome)} (sugestão ainda não validada por professores)</div>` : '')
           + '</div>'
@@ -132,16 +157,17 @@ export function renderTrilha() {
 
   // resposta simples primeiro; os números técnicos (exigidos pela avaliação do TCC) ficam abaixo
   const emDez = m ? Math.round(10 * m.r) : null;
+  const montagem = '<p class="conf">A trilha é montada pelo que as ementas ensinam e as vagas pedem: entram primeiro as disciplinas que mais aumentam sua cobertura. O método de IA só desempata e sugere disciplinas de apoio para o que nenhuma ementa cita.</p>';
   el('acertoHost').innerHTML = m
-    ? `<p class="conf">Nos testes, a disciplina certa estava entre as ${T.k} sugeridas em <b>${emDez} de cada 10</b> casos.</p>`
-      + '<p class="nota-fina">Como testamos: escondemos do sistema ligações já conhecidas entre disciplinas e competências e pedimos que ele as encontrasse de novo. A medida avalia o método, não a sua trilha em particular, e lembra que esta é uma sugestão estatística, não uma orientação profissional.</p>'
+    ? montagem
+      + `<p class="nota-fina">Como o método foi testado: escondemos do sistema ligações já conhecidas entre disciplinas e competências e pedimos que ele as encontrasse de novo. Para cada competência, a disciplina certa estava entre as ${K_AVALIACAO} primeiras que o método aponta em <b>${emDez} de cada 10</b> casos. A medida avalia o método, não a sua trilha em particular, e lembra que esta é uma sugestão estatística, não uma orientação profissional.</p>`
       + '<div class="res-m tecnico">'
-      + `<span>Recall@${T.k}: <span class="mono">${num(m.r)}</span></span>`
-      + `<span>Precision@${T.k}: <span class="mono">${num(m.p)}</span></span>`
+      + `<span>Recall@${K_AVALIACAO}: <span class="mono">${num(m.r)}</span></span>`
+      + `<span>Precision@${K_AVALIACAO}: <span class="mono">${num(m.p)}</span></span>`
       + (mo ? `<span>${esc(mo.nome)}: <span class="mono">${num(mo.r)} / ${num(mo.p)}</span></span>` : '')
       + '</div>'
-      + `<p class="nota-fina">Método ${esc(m.nome)}, média de ${METRICAS.sorteios || 20} sorteios; coleta de ${dataCurta(COLETA.data)}. A precisão é baixa por construção: cada competência tem uma ou duas disciplinas certas entre as ${T.k} sugeridas.</p>`
-    : `<p class="nota-fina">Resultados dos testes indisponíveis. Coleta de ${dataCurta(COLETA.data)}.</p>`;
+      + `<p class="nota-fina">Método ${esc(m.nome)}, média de ${METRICAS.sorteios || 20} sorteios; coleta de ${dataCurta(COLETA.data)}. A precisão é baixa por construção: cada competência tem uma ou duas disciplinas certas entre as ${K_AVALIACAO} apontadas.</p>`
+    : montagem + `<p class="nota-fina">Resultados dos testes indisponíveis. Coleta de ${dataCurta(COLETA.data)}.</p>`;
 }
 
 function trilhaObjeto() {
@@ -196,7 +222,9 @@ export async function gerar(silencioso = false, avisar = false) {
     S.trilhaFeita = true;
     renderTrilha();
     mostrar('res');
-    if (avisar) toast('ok', 'Trilha atualizada', `${PERFIS[S.perfil] ? PERFIS[S.perfil].t : 'Todas as vagas'} · ${S.k} ${S.k === 1 ? 'disciplina' : 'disciplinas'} · ${MODELOS[S.modelo].curto}.`, 3500);
+    // o número real de passos: a trilha pode sair menor que o tamanho pedido
+    const passos = S.trilha.passos.length;
+    if (avisar) toast('ok', 'Trilha atualizada', `${PERFIS[S.perfil] ? PERFIS[S.perfil].t : 'Todas as vagas'} · ${passos} ${passos === 1 ? 'disciplina' : 'disciplinas'} · ${MODELOS[S.modelo].curto}.`, 3500);
     // a trilha fica na sessão automaticamente: some ao fechar a aba
     salvarProgresso({ trilhaSalvaEm: new Date().toISOString(), trilhaK: S.k, trilhaPerfil: S.perfil, trilhaModelo: S.modelo });
   } catch (e) {
@@ -246,14 +274,16 @@ export function initRecommendations() {
   el('expCsv').addEventListener('click', () => {
     if (!S.trilha) return;
     const o = trilhaObjeto();
-    const linhas = [['Ordem', 'Tipo', 'Disciplina ou competência', 'Período', 'O que você aprende', 'Pré-requisitos', 'Sua cobertura depois (%)']];
+    // cada coluna com um só significado: a sugestão da IA tem coluna própria, não ocupa "Pré-requisitos"
+    const linhas = [['Ordem', 'Tipo', 'Disciplina ou competência', 'Período', 'O que você aprende', 'Pré-requisitos', 'Sua cobertura depois (%)', 'Sugestão da IA (não validada)']];
     let acum = o.aderencia.antes;
-    o.trilha.forEach((t) => linhas.push([t.ordem, 'Disciplina', t.nome, `${t.periodo}º`, t.competencias_cobertas.join(', '), t.pre_requisitos.map((c) => (DX[c] ? DX[c].nome : c)).join(', '), br((100 * (acum += t.ganho_aderencia)).toFixed(0))]));
-    o.estudo_complementar.forEach((c) => linhas.push([c.ordem, 'Aprender por fora', c.nome, '', c.categoria, c.disciplina_de_apoio_gnn ? `a IA sugere começar por ${c.disciplina_de_apoio_gnn}` : '', '']));
+    o.trilha.forEach((t) => linhas.push([t.ordem, 'Disciplina', t.nome, `${t.periodo}º`, t.competencias_cobertas.join(', '), t.pre_requisitos.map((c) => (DX[c] ? DX[c].nome : c)).join(', '), br((100 * (acum += t.ganho_aderencia)).toFixed(0)), '']));
+    o.estudo_complementar.forEach((c) => linhas.push([c.ordem, 'Aprender por fora', c.nome, '', '', '', '', c.disciplina_de_apoio_gnn ? `começar por ${c.disciplina_de_apoio_gnn}` : '']));
     linhas.push([]);
-    linhas.push(['Vagas consideradas', o.area_vagas]);
-    linhas.push(['Disciplinas na trilha', o.k]);
-    linhas.push(['Método', o.modelo_afinidade]);
+    linhas.push(['Área das vagas', o.area_vagas || 'Todas as vagas']);
+    linhas.push(['Vagas consideradas', o.vagas_consideradas]);
+    linhas.push(['Disciplinas na trilha', o.trilha.length]);
+    linhas.push(['Método de desempate', NOME_METODO[o.modelo_afinidade] || o.modelo_afinidade]);
     linhas.push(['Cobertura hoje (%)', br(Math.round(100 * o.aderencia.antes))]);
     linhas.push(['Cobertura depois da trilha (%)', br(Math.round(100 * o.aderencia.depois))]);
     linhas.push(['Máximo com o curso todo (%)', br(Math.round(100 * o.aderencia.teto_curricular))]);

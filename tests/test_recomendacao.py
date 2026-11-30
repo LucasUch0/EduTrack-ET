@@ -26,6 +26,30 @@ class TestTrilha(unittest.TestCase):
                 vistas.add(it["disciplina"])
             self.assertLessEqual(len(r["trilha"]), k)
 
+    def test_todo_passo_acrescenta_algo(self):
+        """Cada passo ensina competência nova ou é pré-requisito direto de outro passo, e o motivo
+        de um pré-requisito cita a disciplina da trilha que o exige (não a do fim da cadeia)."""
+        ids = [d["id"] for d in sorted(self.b.disciplinas, key=lambda d: d["periodo"])]
+        for n in range(0, len(ids) + 1, 3):
+            for perfil in (None, "desenvolvimento", "dados_ia", "industria"):
+                for k in (2, 5, 10):
+                    r = self.b.trilha(ids[:n], perfil, k, "tfidf")
+                    trilha = [x["disciplina"] for x in r["trilha"]]
+                    for x in r["trilha"]:
+                        if x["habilidades_cobertas"]:
+                            continue
+                        dependentes = [y for y in trilha if x["disciplina"] in self.b.requisitos.get(y, ())]
+                        self.assertTrue(dependentes, (n, perfil, k, trilha, x["disciplina"]))
+                        nome = r["trilha"][trilha.index(dependentes[0])]["nome"]
+                        self.assertEqual(x["motivo"], f"pré-requisito de {nome}")
+
+    def test_caso_relatado_quarto_periodo(self):
+        # Antes, Desenvolvimento de Sistemas II entrava sem ganho ("completa a sequência da trilha").
+        ate4 = [d["id"] for d in self.b.disciplinas if d["periodo"] <= 4]
+        r = self.b.trilha(ate4, None, 5, "tfidf")
+        self.assertNotIn("desenvolvimento_sistemas_2", [x["disciplina"] for x in r["trilha"]])
+        self.assertGreaterEqual(r["aderencia_depois"], 0.45)
+
     def test_nao_recomenda_cursadas(self):
         r = self.b.trilha(self.ate3)
         self.assertFalse({i["disciplina"] for i in r["trilha"]} & set(self.ate3))

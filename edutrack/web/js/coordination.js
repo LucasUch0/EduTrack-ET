@@ -4,7 +4,8 @@ import { HX, DX } from './catalog.js';
 import { PERFIS } from './config.js';
 import { S } from './state.js';
 import { severidade } from './analysis.js';
-import { pedirDiagnostico, urlDiagnosticoCsv } from './servico.js';
+import { pedirDiagnostico, urlDiagnosticoCsv, dicaDeConexao } from './servico.js';
+import { baixar } from './export.js';
 import { openSkill } from './details.js';
 import { tornarAcionavel } from './accessibility.js';
 import { esc, kpi, vazio, toast, pct } from './ui.js';
@@ -14,6 +15,8 @@ const ROTULO = { danger: 'Alta', warn: 'Média', info: 'Baixa' };
 const SELO = { danger: 'tag-rose', warn: 'tag-amber', info: 'tag-sky' };
 let pedido = 0;
 const INICIAIS = 10;
+/** Abaixo disto, os percentuais de uma área dizem pouco (2 anúncios já viram prioridade alta). */
+const POUCAS_VAGAS = 20;
 let todasLacunas = false;
 
 export async function renderCoord() {
@@ -38,8 +41,11 @@ export async function renderCoord() {
   el('coKpis').innerHTML = [
     { v: D.habilidades_demandadas, l: 'Competências pedidas pelas vagas', s: `nas ${D.vagas_consideradas} vagas consideradas` },
     { v: D.lacunas.length, l: 'Não ensinadas no curso', s: 'nenhuma disciplina da grade ensina' },
-    { v: pct(D.cobertura_da_demanda), l: 'Cobertura do mercado pelo curso', s: 'do que as vagas pedem, o curso ensina isso' }
-  ].map(kpi).join('');
+    { v: pct(D.cobertura_da_demanda), l: 'Cobertura do mercado pelo curso', s: 'do que as vagas pedem, o curso ensina isso; competências pedidas em mais vagas pesam mais' }
+  ].map(kpi).join('')
+    + (D.vagas_consideradas < POUCAS_VAGAS
+      ? `<p class="nota-fina" style="grid-column:1/-1">Só ${D.vagas_consideradas} vagas nesta área: com tão poucas, uma ou duas vagas já mudam a prioridade. Use como indício, não como ranking.</p>`
+      : '');
 
   el('coGaps').innerHTML = D.lacunas.length
     ? '<table class="tbl"><caption class="sr">Competências pedidas pelas vagas e não ensinadas no curso</caption><thead><tr><th scope="col">#</th><th scope="col">Competência</th><th scope="col">Pedida em</th><th scope="col">Prioridade</th><th scope="col">Disciplina mais próxima (sugestão da IA)</th></tr></thead><tbody>'
@@ -60,7 +66,7 @@ export async function renderCoord() {
     : vazio('ok', 'Nenhuma lacuna institucional', 'Toda competência pedida pelas vagas tem ao menos uma disciplina que a ensina.');
 
   el('coCats').innerHTML = D.por_categoria.length
-    ? '<table class="tbl"><caption class="sr">Cobertura por área</caption><thead><tr><th scope="col">Área</th><th scope="col">Pedidas pelas vagas</th><th scope="col">Ensinadas no curso</th><th scope="col">Cobertura</th></tr></thead><tbody>'
+    ? '<table class="tbl"><caption class="sr">Cobertura por categoria de competência</caption><thead><tr><th scope="col">Categoria</th><th scope="col">Pedidas pelas vagas</th><th scope="col">Ensinadas no curso</th><th scope="col">Ensinadas / pedidas</th></tr></thead><tbody>'
       + D.por_categoria.map((c) => {
         const p = c.demandadas ? c.cobertas / c.demandadas : 0;
         return `<tr><td>${esc(c.categoria)}</td><td class="mono">${c.demandadas}</td><td class="mono">${c.cobertas}</td>`
@@ -70,7 +76,7 @@ export async function renderCoord() {
     : '';
 
   el('coSemDem').innerHTML = D.ensinadas_sem_demanda.length
-    ? '<table class="tbl"><caption class="sr">Competências ensinadas sem demanda nas vagas</caption><thead><tr><th scope="col">Competência</th><th scope="col">Área</th><th scope="col">Disciplinas que ensinam</th></tr></thead><tbody>'
+    ? '<table class="tbl"><caption class="sr">Competências ensinadas sem demanda nas vagas</caption><thead><tr><th scope="col">Competência</th><th scope="col">Categoria</th><th scope="col">Disciplinas que ensinam</th></tr></thead><tbody>'
       + D.ensinadas_sem_demanda.map((x) => {
         const h = HX[x.nome];
         return `<tr class="clk" data-sk="${esc(x.nome)}"><td style="font-weight:600">${esc(x.nome)}</td><td style="color:var(--ink-3)">${esc(h ? h.catNome : '')}</td>`
@@ -83,14 +89,22 @@ export async function renderCoord() {
   document.querySelectorAll('#v-coordenacao [data-sk]').forEach((tr) => tornarAcionavel(tr, () => openSkill(tr.dataset.sk)));
 }
 
-function exportarCsv() {
-  const a = document.createElement('a');
-  a.href = urlDiagnosticoCsv(S.coPerfil);
-  a.download = `diagnostico_curricular_${S.coPerfil}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  toast('ok', 'Diagnóstico exportado', 'CSV gerado pelo serviço, com separador ";" para abrir no Excel.');
+/** Baixa o CSV do serviço e só confirma depois que ele chegou: antes, o aviso de sucesso aparecia mesmo com o serviço fora. */
+async function exportarCsv() {
+  const botao = el('coCsv');
+  botao.disabled = true;
+  try {
+    const r = await fetch(urlDiagnosticoCsv(S.coPerfil), { cache: 'no-store' });
+    if (!r.ok) throw new Error(`O serviço respondeu com o código ${r.status}.`);
+    // blob, não text(): preserva o BOM que faz o Excel reconhecer os acentos
+    baixar(`diagnostico_curricular_${S.coPerfil}.csv`, await r.blob(), 'text/csv;charset=utf-8');
+    toast('ok', 'Diagnóstico exportado', 'CSV gerado pelo serviço, com separador ";" para abrir no Excel.');
+  } catch (e) {
+    const msg = e instanceof TypeError ? `Não foi possível falar com o serviço de análise. ${dicaDeConexao()}` : e.message;
+    toast('bad', 'Não foi possível exportar o diagnóstico', msg, 7000);
+  } finally {
+    botao.disabled = false;
+  }
 }
 
 export function initCoordination() {

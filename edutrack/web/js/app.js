@@ -15,14 +15,17 @@ import { initRecommendations, syncOpcoesTrilha, exibirPainelTrilha, gerar, garan
 import { initCoordination, renderCoord } from './coordination.js';
 import { renderSobre } from './about.js';
 import { esc, TI } from './ui.js';
+import { dicaDeConexao } from './servico.js';
 
 function mostrarErroDeCarga(erro) {
   const main = document.getElementById('main');
   main.setAttribute('aria-busy', 'false');
   main.innerHTML = '<section class="view active" aria-labelledby="t-erro"><div class="panel"><div class="panel-body">'
     + `<div class="empty"><div class="ic">${TI.bad}</div><h3 id="t-erro">Não foi possível carregar os dados</h3>`
-    + `<p>${esc(erro && erro.message ? erro.message : 'Erro desconhecido.')} Confira se a janela do iniciar.bat continua aberta e recarregue a página (F5).</p></div>`
+    + `<p>${esc(erro && erro.message ? erro.message : 'Erro desconhecido.')} ${esc(dicaDeConexao())}</p>`
+    + '<p style="margin-top:16px"><button type="button" class="btn btn-line" id="btnRecarregar">Tentar de novo</button></p></div>'
     + '</div></div></section>';
+  document.getElementById('btnRecarregar').addEventListener('click', () => location.reload());
 }
 
 function restaurarSessao() {

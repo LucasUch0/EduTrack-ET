@@ -1,7 +1,7 @@
 // Etapa 1 — disciplinas concluídas. Continuidade entre sessões por arquivo do próprio usuário (RF31a).
 
 import { disciplinas } from './dados.js';
-import { GRADE, PERIODOS, codTxt, nomesPre } from './catalog.js';
+import { GRADE, PERIODOS, COBERTURA, codTxt, nomesPre } from './catalog.js';
 import { PPC, PERFIS, K_OPCOES, MODELOS, ARQUIVO_SELECAO } from './config.js';
 import { S, salvarProgresso } from './state.js';
 import { esc, toast } from './ui.js';
@@ -20,12 +20,31 @@ let busca = '';
 
 const semAcento = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// Busca por palavras: "Banco de Dados", "POO" e "algoritmos" acham as disciplinas mesmo com plural ou sigla.
+const CONECTIVOS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'a', 'o', 'as', 'os', 'em', 'para', 'com']);
+const SIGLAS = {
+  poo: 'orientada objeto', bd: 'banco dado', tcc: 'trabalho conclusao curso', ihm: 'interface homem maquina',
+  ia: 'inteligencia artificial', so: 'sistema operac', aed: 'algoritmo estrutura dado', es: 'engenharia software'
+};
+/** Plural e gênero simples: tira o "s" e a vogal final ("redes" → "red", "científica" → "cientific");
+ *  como a comparação é por começo de palavra, "rede", "redes" e "red" acham "Redes de Computadores". */
+const raiz = (w) => (w.length > 3 ? w.replace(/s$/, '').replace(/[aoe]$/, '') : w);
+const palavras = (t) => semAcento(t).split(/[^a-z0-9]+/).filter((w) => w && !CONECTIVOS.has(w));
+/** Cada termo digitado precisa ser come\u00e7o de alguma palavra do nome (ou a sigla, por extenso). */
+function casaBusca(d, termos) {
+  const alvo = palavras(`${d.nome} ${codTxt(d)}`).map(raiz);
+  const temPrefixo = (t) => alvo.some((w) => w.startsWith(raiz(t)));
+  return termos.every((t) => temPrefixo(t) || (SIGLAS[t] && SIGLAS[t].split(' ').every(temPrefixo)));
+}
+
 export function renderPicks() {
-  const q = semAcento(busca.trim());
+  const q = busca.trim();
+  const termos = palavras(q);
+  const filtra = termos.length > 0;
   const primeiro = PERIODOS.find((p) => PPC.periodosProcessados.includes(p));
   el('pickHost').innerHTML = PERIODOS.map((p) => {
     const todas = disciplinas.filter((d) => d.periodo === p);
-    const ds = q ? todas.filter((d) => semAcento(`${d.nome} ${codTxt(d)}`).includes(q)) : todas;
+    const ds = filtra ? todas.filter((d) => casaBusca(d, termos)) : todas;
     if (!ds.length) return '';
     const stub = !PPC.periodosProcessados.includes(p);
     const marcadas = stub ? 0 : todas.filter((d) => S.picks.includes(d.cod)).length;
@@ -46,8 +65,24 @@ export function renderPicks() {
       + `<summary><span class="per-t">${p}º período</span>${resumo}<span class="fold-ic" aria-hidden="true"></span></summary>`
       + (stub || q ? '' : `<button type="button" class="linkbtn per-all" data-per-all="${p}">${tudo ? 'Desmarcar' : 'Marcar'} todas do ${p}º período</button>`)
       + `<div class="pick-grid">${itens}</div></details>`;
-  }).join('') || '<p class="nota-fina" style="margin:0">Nenhuma disciplina encontrada para essa busca.</p>';
+  }).join('') || `<p class="nota-fina" style="margin:0">Nenhuma disciplina encontrada para essa busca.${faltamNoPpc() ? ` ${faltamNoPpc()}` : ''}</p>`;
   syncPickCount();
+}
+
+/** As disciplinas do PPC que esta versão ainda não tem: dito na etapa 1, não só em Sobre. */
+function faltamNoPpc() {
+  const c = COBERTURA;
+  const faltam = c.esperadas - c.disciplinas;
+  return faltam > 0
+    ? `Esta versão tem ${c.disciplinas} das ${c.esperadas} disciplinas do PPC ${PPC.codigo}; ${faltam === 1 ? 'a que falta ainda não foi incluída e não entra' : `as ${faltam} que faltam ainda não foram incluídas e não entram`} na análise.`
+    : '';
+}
+
+/** "Desfazer" do atalho "Marcar tudo até o": fica ao lado do seletor, a um Tab, em vez de sumir com o aviso. */
+let desfazerAte = null;
+function ocultarDesfazerAte() {
+  desfazerAte = null;
+  el('ateDesfazer').hidden = true;
 }
 
 /** Na primeira interação, guarda os períodos que abriram por padrão para não fechá-los. */
@@ -76,12 +111,14 @@ function syncPickCount() {
 
 /** Mantém diagnóstico e mercado coerentes com o que está marcado agora. */
 function picksMudaram() {
+  ocultarDesfazerAte();
   if (S.analisado && !S.picks.length) { S.analisado = false; syncLocks(); }
   if (S.analisado) { renderDiagnostico(); renderMercado(); }
   salvarProgresso();
 }
 
 function limparTudo(codigos = []) {
+  ocultarDesfazerAte();
   S.picks = codigos;
   S.analisado = false;
   S.trilhaFeita = false;
@@ -144,6 +181,9 @@ async function importarSelecao(arquivo) {
 }
 
 export function initCourses() {
+  el('pickCobertura').textContent = faltamNoPpc();
+  el('pickCobertura').hidden = !faltamNoPpc();
+
   el('pickHost').addEventListener('change', (e) => {
     const input = e.target;
     if (!input.matches('input[type="checkbox"]')) return;
@@ -199,11 +239,22 @@ export function initCourses() {
     renderPicks();
     picksMudaram();
     toast('ok', `Marcadas até o ${n}º período`,
-      novas ? `${novas} ${novas === 1 ? 'disciplina marcada' : 'disciplinas marcadas'}. Desmarque as que você ainda não concluiu.` : 'Todas já estavam marcadas.',
-      7000, novas ? {
-        rotulo: 'Desfazer',
-        fn: () => { S.picks = antes; renderPicks(); picksMudaram(); }
-      } : undefined);
+      novas ? `${novas} ${novas === 1 ? 'disciplina marcada' : 'disciplinas marcadas'}. Desmarque as que você ainda não concluiu; para voltar atrás, use "Desfazer" ao lado do seletor.` : 'Todas já estavam marcadas.',
+      6000);
+    if (novas) {
+      desfazerAte = antes;
+      const b = el('ateDesfazer');
+      b.setAttribute('aria-label', `Desfazer: desmarcar as ${novas} disciplinas marcadas até o ${n}º período`);
+      b.hidden = false;
+    }
+  });
+  el('ateDesfazer').addEventListener('click', () => {
+    if (!desfazerAte) return;
+    S.picks = desfazerAte;
+    renderPicks();
+    picksMudaram();
+    ate.focus();
+    toast('info', 'Marcação desfeita', 'A seleção voltou ao que era antes do atalho.', 3500);
   });
 
   // apagar é fácil de desfazer: o aviso traz "Desfazer" em vez de um diálogo de confirmação (H5)

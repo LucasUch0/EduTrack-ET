@@ -6,7 +6,7 @@
 
 | Frente | Ferramenta | O que cobre |
 |---|---|---|
-| Testes automáticos | `python -m unittest discover -s tests -t .` | 93 testes: 92 passam e 1 é falha esperada e marcada (energia da coleta, RF44); `tests/test_requisitos.py` tem os testes por requisito, com o ID no nome |
+| Testes automáticos | `python -m unittest discover -s tests -t .` | 95 testes: 94 passam e 1 é falha esperada e marcada (energia da coleta, RF44); `tests/test_requisitos.py` tem os testes por requisito, com o ID no nome |
 | Coleta | servidor HTTP falso em 127.0.0.1 | robots.txt, intervalo, User-Agent, teto, falhas de rede, remoção de dados pessoais |
 | Recomendação | 400 seleções aleatórias de disciplinas × 6 perfis × k de 1 a 10 × 2 modelos | pré-requisitos (RN03), nada repetido ou já cursado, aderência coerente |
 | Diagnóstico e aderência | cálculo independente a partir de `vagas.json` | RF28, RF30, RF32–RF35 conferidos número a número |
@@ -50,7 +50,7 @@ O axe-core não pôde ser instalado neste ambiente (o registro npm é bloqueado)
 | RF10a | Atende | Disciplina fora da grade vira registro identificável (`fora_da_grade_declarada`) |
 | RF11 | Atende | 76 habilidades com id único, categoria válida e sinônimos; nenhum sinônimo aponta para duas habilidades |
 | RF12, RF13 | Atende | Duas camadas; limiar 0,87 em `config.yaml`; com 0,99 o termo que 0,87 aceita é rejeitado |
-| RF14 | Atende | 3.463 decisões registradas; toda decisão aproximada tem escore ≥ 0,87 |
+| RF14 | Atende | 3.380 decisões registradas; toda decisão aproximada tem escore ≥ 0,87 |
 | RF15 | Atende | Quarentena ordenada por frequência |
 | RF16 | Atende | Sinônimo novo no JSON da ontologia resolve sem mudar código |
 | RF17 | Atende com ressalva | Grafo heterogêneo com Disciplina, Skill e Vaga em NumPy, não em `HeteroData` do PyTorch Geometric (desvio documentado) |
@@ -94,7 +94,7 @@ O axe-core não pôde ser instalado neste ambiente (o registro npm é bloqueado)
 | RNF13 | Atende | Competência sem disciplina em losango; sugestão da GNN tracejada; prioridade escrita |
 | RNF13a | Atende | Sem cadastro: Montar perfil, marcar, Analisar, Trilha, Gerar |
 | RNF14–RNF17 | Atende | Base legal, robots.txt, retenção e minimização documentados; a entrada da API só tem disciplinas, perfil, k e modelo |
-| RNF18 | Atende | Cobertura de 85,3% (meta: 85%) |
+| RNF18 | Atende | Cobertura de 85,1% (meta: 85%) |
 | RNF19 | **Não atende** | A camada aproximada decidiu só 8 termos; a amostra de 57 quase acertos (`docs/amostra_validacao_fuzzy.csv`) ainda precisa ser rotulada, e 200 pares não existem neste corpus |
 | RNF20 | Atende | URL inválida e PDF corrompido registrados sem interromper (corrigido) |
 | RNF21 | Atende | Declarado "8 de 8 períodos e 32 de 39 disciplinas" |
@@ -113,7 +113,7 @@ O axe-core não pôde ser instalado neste ambiente (o registro npm é bloqueado)
 | RN01 | Atende | Só habilidades da ontologia viram nós; termos em quarentena ficam fora |
 | RN02 | Atende | Limiar 0,87 em `config.yaml` |
 | RN03 | Atende | 400 seleções aleatórias sem nenhuma violação |
-| RN04 | Atende | As 67 vagas são de Manaus |
+| RN04 | Atende | As 65 vagas são de Manaus |
 | RN05 | Atende | k = 5 no serviço e na interface |
 | RN06 | Atende com ressalva | As 32 disciplinas identificadas estão no grafo; sem habilidade, Sociologia e Optativa aparecem como nós isolados no relatório; 7 das 39 ainda não constam das fontes |
 | RN07 | Atende | Uma nova sessão do navegador começa sem nenhuma disciplina marcada |

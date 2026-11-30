@@ -18,6 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -255,6 +256,46 @@ def sobre():
             "autenticacao": "inexistente por decisão de projeto (documento de requisitos, seção 7.1)",
         },
     }
+
+
+# Erros de validação do Pydantic em português e no mesmo formato dos erros de domínio ({"detail": "texto"}),
+# em vez de "Input should be less than or equal to 10" misturado a "disciplinas desconhecidas: …".
+_VALIDACAO = {
+    "missing": "campo obrigatório ausente",
+    "less_than_equal": "deve ser no máximo {le}",
+    "less_than": "deve ser menor que {lt}",
+    "greater_than_equal": "deve ser no mínimo {ge}",
+    "greater_than": "deve ser maior que {gt}",
+    "list_type": "deve ser uma lista",
+    "too_long": "tem itens demais (máximo de {max_length})",
+    "too_short": "tem itens de menos (mínimo de {min_length})",
+    "literal_error": "valor inválido; use um destes: {expected}",
+    "enum": "valor inválido; use um destes: {expected}",
+    "int_parsing": "deve ser um número inteiro",
+    "int_type": "deve ser um número inteiro",
+    "float_parsing": "deve ser um número",
+    "float_type": "deve ser um número",
+    "string_type": "deve ser um texto",
+    "bool_parsing": "deve ser verdadeiro ou falso",
+    "json_invalid": "o corpo não é um JSON válido",
+    "model_attributes_type": "o corpo deve ser um objeto JSON",
+    "dict_type": "o corpo deve ser um objeto JSON",
+}
+
+
+@app.exception_handler(RequestValidationError)
+async def erro_de_validacao(request: Request, exc: RequestValidationError):
+    partes = []
+    for e in exc.errors():
+        campo = ".".join(str(x) for x in e.get("loc", ()) if x not in ("body", "query", "path"))
+        modelo = _VALIDACAO.get(e.get("type", ""))
+        try:
+            # o Pydantic lista os valores aceitos como "'a', 'b' or 'c'"
+            msg = modelo.format(**(e.get("ctx") or {})).replace("'", "").replace(" or ", " ou ") if modelo else e.get("msg", "entrada inválida")
+        except (KeyError, IndexError, ValueError):
+            msg = e.get("msg", "entrada inválida")
+        partes.append(f"{campo}: {msg}" if campo else msg)
+    return JSONResponse(status_code=422, content={"detail": "; ".join(partes) or "entrada inválida"})
 
 
 @app.exception_handler(Exception)

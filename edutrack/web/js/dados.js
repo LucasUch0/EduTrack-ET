@@ -6,8 +6,14 @@ export let ERRO_CARGA = null;
 let P = {};
 
 try {
-  const resposta = await fetch('api/interface', { headers: { Accept: 'application/json' }, cache: 'no-store' });
-  if (!resposta.ok) throw new Error(`O serviço respondeu com o código ${resposta.status}.`);
+  let resposta;
+  try {
+    resposta = await fetch('api/interface', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+  } catch {
+    // a mensagem do navegador ("Failed to fetch") não ajuda quem usa a página
+    throw new Error('Não foi possível falar com o serviço de análise.');
+  }
+  if (!resposta.ok) throw new Error(`O serviço encontrou um erro ao enviar os dados (código ${resposta.status}).`);
   P = await resposta.json();
 } catch (erro) {
   ERRO_CARGA = erro;

@@ -1,5 +1,13 @@
 // Chamadas ao serviço de análise (FastAPI). Nada do que é enviado fica guardado no servidor (RF42, RN07).
 
+/** O que conferir quando o serviço não responde: no computador do estudante, a janela do iniciar; hospedado, esperar. */
+export function dicaDeConexao() {
+  const local = ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(location.hostname);
+  return local
+    ? 'Confira se a janela do EduTrack (iniciar.bat ou iniciar.sh) continua aberta.'
+    : 'O serviço pode estar iniciando; aguarde alguns segundos e tente de novo.';
+}
+
 export class ErroServico extends Error {
   constructor(mensagem, status) {
     super(mensagem);
@@ -29,7 +37,7 @@ async function pedir(caminho, opcoes = {}, limiteMs = 15000) {
   } catch (e) {
     if (e instanceof ErroServico) throw e;
     if (e.name === 'AbortError') throw new ErroServico('O serviço de análise demorou demais para responder.', 0);
-    throw new ErroServico('Não foi possível falar com o serviço de análise. Confira se a janela do iniciar.bat continua aberta.', 0);
+    throw new ErroServico(`Não foi possível falar com o serviço de análise. ${dicaDeConexao()}`, 0);
   } finally {
     clearTimeout(relogio);
   }

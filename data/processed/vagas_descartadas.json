@@ -100,6 +100,19 @@
   ]
  },
  {
+  "id": "634362680502717851",
+  "url": "https://br.talent.com/view?id=634362680502717851",
+  "titulo": "Técnico I - Técnico de campo - JUNIOR",
+  "empresa": "potenza empresa de trabalho temporario eireli",
+  "cidade": "Manaus",
+  "data_publicacao": "Há +30 dias",
+  "data_coleta": "2026-10-08T19:36:43.890Z",
+  "motivo": "não-TI: 1 habilidade(s) técnica(s) < 2 e título sem termo de TI",
+  "habilidades_tecnicas": [
+   "suporte_tecnico"
+  ]
+ },
+ {
   "id": "635290169099619152",
   "url": "https://br.talent.com/view?id=635290169099619152",
   "titulo": "0812 - Assessor Pedagógico (terceirizado) - ProgramasEducacionais do Sicredi - Manaus/AM",
@@ -138,6 +151,17 @@
    "sistemas_embarcados",
    "visao_computacional"
   ]
+ },
+ {
+  "id": "635758404691888007",
+  "url": "https://br.talent.com/view?id=635758404691888007",
+  "titulo": "Supervisor de Infraestrutura",
+  "empresa": "c2",
+  "cidade": "Manaus",
+  "data_publicacao": "Há +30 dias",
+  "data_coleta": "2026-10-08T19:36:45.768Z",
+  "motivo": "não-TI: 0 habilidade(s) técnica(s) < 2 e título sem termo de TI",
+  "habilidades_tecnicas": []
  },
  {
   "id": "637616806901057344",
@@ -296,7 +320,6 @@
   "data_coleta": "2026-10-08T19:30:08.347Z",
   "motivo": "duplicada (título, empresa) de 638653000574241738",
   "habilidades_tecnicas": [
-   "abap",
    "dev_software",
    "erp_sistemas",
    "itsm",

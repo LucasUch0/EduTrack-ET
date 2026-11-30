@@ -56,11 +56,17 @@ def etapas() -> list[dict]:
     ]
 
 
+TEXTO = {".py", ".json", ".yaml", ".yml", ".csv", ".txt", ".md"}
+
+
 def impressao(arquivos: list[Path]) -> str:
+    """SHA-256 das entradas, igual no Windows e no Linux: caminho sempre com "/" e texto
+    sempre com quebra de linha LF (o Git no Windows troca LF por CRLF ao baixar os arquivos)."""
     h = hashlib.sha256()
     for p in arquivos:
-        h.update(str(p.relative_to(RAIZ)).encode())
-        h.update(p.read_bytes() if p.exists() else b"<ausente>")
+        h.update(p.relative_to(RAIZ).as_posix().encode())
+        dados = p.read_bytes() if p.exists() else b"<ausente>"
+        h.update(dados.replace(b"\r\n", b"\n") if p.suffix in TEXTO else dados)
     return h.hexdigest()
 
 

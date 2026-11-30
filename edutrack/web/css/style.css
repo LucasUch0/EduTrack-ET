@@ -14,6 +14,8 @@
   --panel-3:#16273c;
   --line:#1d2c42;
   --line-soft:#172438;
+  /* borda de campos, seletores e botões: pelo menos 3:1 sobre bg, panel, panel-2 e panel-3 (WCAG 1.4.11) */
+  --line-ctl:#61758f;
 
   --ink:#eaf0f8;
   --ink-2:#b3c2d6;
@@ -39,14 +41,17 @@
   --dur:.2s;
   --ease:cubic-bezier(.4,0,.2,1);
   --shadow:0 18px 44px -20px rgba(0,0,0,.9);
+  color-scheme:dark;
 }
 html[data-theme="light"]{
+  color-scheme:light;
   --bg:#f3f6fa;
   --panel:#ffffff;
   --panel-2:#ffffff;
   --panel-3:#eef3f9;
   --line:#d6dfeb;
   --line-soft:#e4ebf3;
+  --line-ctl:#77889e;
   --ink:#0d1725;
   --ink-2:#41526a;
   /* #6d7f96 dava 4,1:1 sobre branco; este passa de 4,5:1 em todas as superfícies claras (RNF12) */
@@ -70,7 +75,10 @@ html[data-theme="light"]{
 
 /* ---------- Reset e acessibilidade transversal ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%}
+/* altura mínima, não fixa: com height:100% a barra superior "fixa" sumia depois de uma tela de rolagem.
+   scroll-padding: o item focado pelo teclado não fica escondido sob a barra superior nem sob o rodapé fixo (WCAG 2.4.11). */
+html{height:100%;scroll-padding-top:calc(var(--nav-h) + 12px);scroll-padding-bottom:120px}
+body{min-height:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);
   font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
@@ -88,8 +96,9 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .skip:focus{top:14px}
 [hidden]{display:none!important}
 
+/* a preferência do sistema vale até a pessoa escolher "Animações normais" no botão do topo */
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  html:not([data-motion-normal]) *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 html[data-motion-reduced] *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 
@@ -112,11 +121,12 @@ html[data-motion-reduced] *{animation-duration:.001ms!important;transition-durat
   font-size:.9rem;font-weight:500;color:var(--ink-2);cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease);
 }
 .navlink:hover:not(:disabled){background:var(--panel-2);color:var(--ink)}
-.navlink[aria-current="page"]{background:var(--panel-3);color:var(--ink);font-weight:600}
+/* a seção atual não depende só do fundo (1,03:1 no tema claro): leva um contorno */
+.navlink[aria-current="page"]{background:var(--panel-3);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--sky-deep)}
 .navlink:disabled{color:var(--ink-3);opacity:.5;cursor:not-allowed}
 .top-right{display:flex;align-items:center;gap:9px;margin-left:auto}
 .round-btn{
-  width:40px;height:40px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line);
+  width:40px;height:40px;border-radius:50%;background:var(--panel-2);border:1px solid var(--line-ctl);
   display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);
 }
 .round-btn:hover{background:var(--panel-3);color:var(--ink)}

@@ -15,8 +15,7 @@
    "itsm",
    "negocios_processos",
    "redes",
-   "suporte_tecnico",
-   "sustentabilidade"
+   "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
    "analise_dados",
@@ -45,7 +44,6 @@
    "nodejs",
    "processos_software",
    "spring",
-   "sustentabilidade",
    "testes_software"
   ],
   "habilidades_tecnicas": [
@@ -88,7 +86,6 @@
    "sgbd",
    "spring",
    "sql",
-   "sustentabilidade",
    "testes_software"
   ],
   "habilidades_tecnicas": [
@@ -126,8 +123,7 @@
    "itsm",
    "metodos_ageis",
    "negocios_processos",
-   "sistemas_operacionais",
-   "sustentabilidade"
+   "sistemas_operacionais"
   ],
   "habilidades_tecnicas": [
    "itsm",
@@ -166,7 +162,6 @@
    "sgbd",
    "spring",
    "sql",
-   "sustentabilidade",
    "testes_software"
   ],
   "habilidades_tecnicas": [
@@ -251,7 +246,6 @@
    "sgbd",
    "spring",
    "suporte_tecnico",
-   "sustentabilidade",
    "testes_software"
   ],
   "habilidades_tecnicas": [
@@ -327,13 +321,11 @@
   "perfil": "industria",
   "habilidades": [
    "automacao_industrial",
-   "dev_software",
-   "sistemas_embarcados"
+   "dev_software"
   ],
   "habilidades_tecnicas": [
    "automacao_industrial",
-   "dev_software",
-   "sistemas_embarcados"
+   "dev_software"
   ],
   "texto": "FERRAMENTEIRO I (PROGRAMADOR E OPERADOR DE CNC).\nSomos o Grupo Yamaha Brasil, movido por entusiasmo, espírito de desafio e foco em resultados. Nossa história começou em 1887, no Japão, com o olhar visionário de Torakusu Yamaha. Em 1955, nasceu a Yamaha Motor, ampliando nossa excelência em engenharia para além da música e dando origem às motocicletas Yamaha.\nNo Brasil desde 1970, aceleramos histórias com motocicletas, motores de popa e Waverunners, combinando performance e propósito. Contamos com fábrica em Manaus, sede em São Paulo e mais de 5.000 colaboradores em todo o país. Nosso propósito é levar Kando — a emoção de profunda satisfação que toca o coração.\nNosso grupo é formado por frentes integradas:\nYamaha Motor – produção e comercialização de produtos de alta performance.\nYamaha Serviços Financeiros – Banco Yamaha, Consórcio Yamaha e Yamaha Corretora de Seguros, oferecendo soluções financeiras completas.\nYamalog – empresa de logística própria, pioneira entre as Yamahas no mundo, com transporte, armazenagem e soluções sob medida para o grupo e clientes externos.\nMais do que tecnologia, somos feitos de pessoas. Valorizamos a diversidade e temos uma política global de Diversidade, Equidade e Inclusão baseada no princípio do “RESPEITO.” com ponto final, porque acreditamos que ele deve ser praticado sem exceções.\nPara conhecer mais sobre nossa história e legado, clique aqui.\n/n\nFormação profissionalizante em Ferramentaria e/ou Mecânica de Usinagem;\nInformática Básica;\nProgramação de CNC;\nDesenho técnico mecânico;\nConhecimento em metrologia;\nLeitura e interpretação de desenho técnico;\nUtilização de equipamentos e instrumentos de ajustes e medição;\nDomínio de operação em Centro de Usinagem e Tornos CNC;\nConhecimento em processos de erosões.\n/n\nInterpretar desenhos recebidos para executar a montagem, ajuste, fabricação e recuperação do ferramental dentro das especificações requeridas;\nProgramar e operar máquinas CNC's, tais como: Eletro-erosão a fio, eletro-erosão a penetração, fresadora CNC e torno CNC;\nExecutar serviços de usinagem em geral utilizando máquinas operatrizes, como: furadeiras, retíficas, solda e serras;\nRealizar setup de máquinas, respeitando o padrão de serviço e normas de segurança;\nAuxiliar nos controles operacionais e outras demandas de burocracias técnicas;\nExecutar os trabalhos de limpeza e conservação dos equipamentos cumprindo o estabelecido nas normas e filosofia 5S/TPM (Manutenção Produtiva Total);\nCumprir às normas de Segurança do Trabalho e o uso correto do EPI`S (Equipamento de Proteção Individual), para sua própria segurança e dos demais colaboradores."
  },
@@ -460,12 +452,10 @@
   "data_coleta": "2026-10-08T19:29:16.445Z",
   "perfil": "industria",
   "habilidades": [
-   "itsm",
    "sistemas_embarcados",
    "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
-   "itsm",
    "sistemas_embarcados",
    "suporte_tecnico"
   ],
@@ -484,7 +474,6 @@
    "itsm",
    "office",
    "redes",
-   "sistemas_embarcados",
    "sistemas_operacionais",
    "suporte_tecnico",
    "windows_server"
@@ -492,7 +481,6 @@
   "habilidades_tecnicas": [
    "itsm",
    "redes",
-   "sistemas_embarcados",
    "sistemas_operacionais",
    "suporte_tecnico",
    "windows_server"
@@ -509,14 +497,12 @@
   "data_coleta": "2026-10-08T19:36:41.931Z",
   "perfil": "infraestrutura",
   "habilidades": [
-   "itsm",
    "redes",
    "seguranca_informacao",
    "suporte_tecnico",
    "windows_server"
   ],
   "habilidades_tecnicas": [
-   "itsm",
    "redes",
    "seguranca_informacao",
    "suporte_tecnico",
@@ -742,13 +728,11 @@
   "perfil": "infraestrutura",
   "habilidades": [
    "bi",
-   "itsm",
    "office",
    "redes"
   ],
   "habilidades_tecnicas": [
    "bi",
-   "itsm",
    "redes"
   ],
   "texto": "Supervisor de Telecomunicações.\nNosso grupo nasceu da ideia comum de alguns empreendedores que não aceitavam o fato de ter de pagar muito para ter uma conexão com a Internet de qualidade. A partir daí, resolveram colocar em prática a sua ideia e criaram a Action e a PlayMais Fibra. Desde então, trabalhamos arduamente para atender da melhor forma quem procura os nossos serviços. A Action e a PlayMais são empresas licenciadas pela Anatel para fornecer Serviços de Comunicação Multimídia em todo território nacional.\nNosso lema é acreditar sempre ser possível fornecer links de acesso à Internet de alta velocidade e de ótima qualidade a custos bem mais baixos aos encontrados no mercado. Utilizando sempre equipamentos homologados pela Anatel em nossa estrutura, contamos com um corpo técnico especializado capaz de garantir a qualidade dos serviços por nós prestados.\nMISSÃO\nPromover aos nossos clientes acesso à internet de alta qualidade com um atendimento de excelência.\nVISÃO\nSer reconhecida como a melhor empresa de internet na Amazonas.\nVALORES\nHonestidade.\nTransparência.\nInovação.\nValorização.\nCRENÇA\nCremos em Jesus Cristo como único e suficiente Salvador.\n/n\nObrigatórios\nEnsino Superior completo ou cursando.\nExperiência em liderança de equipes comprovada.\nConhecimento em redes FTTH/GPON.\nCNH categoria B.\nDisponibilidade para atendimento eventual fora do horário comercial.\nConhecimento em Excel e indicadores.\n/n\nLiderar as equipes técnicas de instalação e manutenção.\nPlanejar e distribuir as ordens de serviço diariamente.\nAcompanhar indicadores de produtividade, qualidade e prazo.\nGarantir o cumprimento dos SLAs de atendimento.\nRealizar reuniões periódicas com a equipe.\nDesenvolver e treinar os técnicos.\nFiscalizar o uso correto de ferramentas, veículos e EPIs.\nAcompanhar instalações críticas e atendimentos prioritários.\nIdentificar oportunidades de melhoria nos processos.\nElaborar relatórios gerenciais e apresentar resultados à diretoria.\nAtuar na resolução de conflitos internos e externos.\nGarantir a satisfação do cliente através da qualidade dos serviços prestados."
@@ -995,25 +979,6 @@
   "texto": "DESENVOLVEDOR DE SOFTWARE E INOVAÇÃO TECNOLÓGICA JR.\nFormação:\n Ensino Superior Completo em Ciência da Computação, Engenharia de Software, Engenharia Elétrica, Engenharia de Controle e Automação, Sistemas de Informação ou áreas correlatas.\n Principais Atividades:\n Desenvolver soluções de software para diferentes plataformas utilizando linguagens modernas de programação;\n Atuar com Inteligência Artificial, manipulação de LLMs e aplicações de visão computacional;\n Projetar e implementar sistemas seguindo práticas DevOps utilizando ferramentas como Jenkins e Docker;\n Analisar projetos de sistemas, sugerindo tecnologias adequadas e promovendo integrações entre diferentes soluções;\n Participar de projetos de pesquisa, inovação tecnológica, produção científica e registro de patentes.\n Principais Habilidades:\n Experiência com Python, Java, JavaScript, Kotlin, NodeJS e desenvolvimento Android;\n Conhecimentos em Inteligência Artificial, LLMs e Visão Computacional;\n Experiência com Banco de Dados relacionais e não relacionais;\n Conhecimento em DevOps, CI/CD, Docker e Jenkins;\n Capacidade analítica para avaliação de arquiteturas, tecnologias e integração de sistemas.\n Habilidades Desejáveis:\n Conhecimentos em robótica, programação CLP e automação industrial;\n Experiência com AutoCAD e sistema Protheus;\n Leitura e interpretação de desenhos técnicos e componentes eletrônicos;\n Conhecimentos em pneumática, hidráulica e prototipagem de peças;\n Vivência em projetos multidisciplinares envolvendo software e manufatura.\n Diferencial:\n Participação em projetos de inovação, pesquisa científica, desenvolvimento de patentes e tecnologias emergentes.\n Idioma:\n Inglês intermediário."
  },
  {
-  "id": "634362680502717851",
-  "url": "https://br.talent.com/view?id=634362680502717851",
-  "titulo": "Técnico I - Técnico de campo - JUNIOR",
-  "empresa": "potenza empresa de trabalho temporario eireli",
-  "cidade": "Manaus",
-  "data_publicacao": "Há +30 dias",
-  "data_coleta": "2026-10-08T19:36:43.890Z",
-  "perfil": "infraestrutura",
-  "habilidades": [
-   "itsm",
-   "sistemas_embarcados"
-  ],
-  "habilidades_tecnicas": [
-   "itsm",
-   "sistemas_embarcados"
-  ],
-  "texto": "Técnico I - Técnico de campo - JUNIOR.\nEstamos com uma oportunidade para Técnico de Campo Nível I\n?? Local de atuação: Vargem Grande, Rio de Janeiro - RJ (necessário disponibilidade para viagens)\n?? Horário: Segunda a sexta-feira, das 08h00 às 17h48 (1h de almoço)\n?? Não trabalha aos finais de semana e feriados\n?? Contratação CLT\n?? Salário: R$2,405.25\nVA: R$150.00\nVR: R$23.00\nVT: Vale transporte\n?? Atividades:\n* Atendimento de chamados técnicos em agências bancárias\n* Manutenção de caixas eletrônicos\n* Suporte em sistemas de CFTV\n* Manutenção de portas giratórias e automação bancária\n* Curso Técnico completo\n* Registro no CFT\n* CNH válida\n* Disponibilidade para viagens na região\nLocal de trabalho: Manaus, AM\nRegime de contratação de tipo: Efetivo – CLT\nJornada: Período Integral\nÁrea e especialização profissional: Construção, Manutenção - Eletricista / Manutenção Elétrica\nNível hierárquico: Operacional\nHABILIDADES\nRegistro no CFT * CNH válida"
- },
- {
   "id": "634407696626942465",
   "url": "https://br.talent.com/view?id=634407696626942465",
   "titulo": "TECNICO ELETRONICO",
@@ -1046,13 +1011,11 @@
   "perfil": "infraestrutura",
   "habilidades": [
    "devops",
-   "itsm",
    "seguranca_informacao",
    "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
    "devops",
-   "itsm",
    "seguranca_informacao",
    "suporte_tecnico"
   ],
@@ -1092,37 +1055,14 @@
   "perfil": "infraestrutura",
   "habilidades": [
    "comunicacao",
-   "itsm",
    "sistemas_operacionais",
    "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
-   "itsm",
    "sistemas_operacionais",
    "suporte_tecnico"
   ],
   "texto": "Técnico de Suporte.\nPrestar atendimento e suporte técnico aos usuários;Auxiliar na instalação e configuração de computadores, impressoras e periféricos;Realizar manutenção preventiva e corretiva básica em equipamentos;Auxiliar na configuração de sistemas operacionais e softwares;Apoiar na identificação e solução de problemas de rede e conectividade;Realizar abertura, acompanhamento e encerramento de chamados;Orientar usuários quanto à utilização de sistemas e recursos de informática;Apoiar a equipe de TI em rotinas administrativas e técnicas;Manter registros das ocorrências e soluções realizadas;Auxiliar no controle e organização dos equipamentos de informática.\nCargo: Técnico de Suporte\nTipo de Contrato: Estágio\nÁrea profissional: Administração Pública / Atend. a cliente / Contabilidade\nCarga-horária: \nNúmero de vagas: 1\nRequisitos: Estar cursando Técnico em Informática, Administração, contabilidade ou áreas correlatas;\nConhecimentos básicos de informática e sistemas operacionais;\nBoa comunicação e facilidade para atendimento ao usuário;\nInteresse em aprender e desenvolver conhecimentos na área de Tecnologia da Informação."
- },
- {
-  "id": "635758404691888007",
-  "url": "https://br.talent.com/view?id=635758404691888007",
-  "titulo": "Supervisor de Infraestrutura",
-  "empresa": "c2",
-  "cidade": "Manaus",
-  "data_publicacao": "Há +30 dias",
-  "data_coleta": "2026-10-08T19:36:45.768Z",
-  "perfil": "infraestrutura",
-  "habilidades": [
-   "gestao_projetos",
-   "ingles",
-   "itsm",
-   "negocios_processos",
-   "sustentabilidade"
-  ],
-  "habilidades_tecnicas": [
-   "itsm"
-  ],
-  "texto": "Supervisor de Infraestrutura.\n1. Missão do Cargo\nLiderar a operação e manutenção das instalações de uma empresa do segmento Saúde Hospitalar de Grande Porte em Manaus/AM.\n/n\nRequisitos e Qualificações\n Requisitos Obrigatórios:\nEscolaridade: Ensino Superior Completo em Engenharia Elétrica, Engenharia Mecânica, Engenharia Civil ou áreas correlatas. CREA ATIVO\nExperiência: Sólida experiência (acima de 6 anos) atuando na gestão de manutenção e infraestrutura predial de sistemas complexos.\nConhecimentos Técnicos: Domínio avançado em instalações elétricas, HVAC, hidráulica, automação predial, diagnóstico de falhas e normas de segurança.\nGestão: Experiência com liderança de equipes técnicas, gestão de contratos de prestadores de serviço e acompanhamento orçamentário.\n Diferenciais / Desejáveis: \nRegistro ativo no CREA. \nExperiência anterior no setor hospitalar ou de saúde.\nConhecimento em Sistemas de Gerenciamento da Manutenção (CMMS) e gestão de projetos. \nNoções de eficiência energética e certificações prediais. \nInglês e/ou Espanhol básico\n/n\n2. Responsabilidades e Atribuições\n Gestão da Manutenção: Planejar e coordenar os planos de manutenção preventiva e corretiva dos sistemas críticos (elétrica, HVAC/climatização, hidráulica, mecânica e automação). \nLiderança de Equipes: Supervisionar a equipe técnica interna e os fornecedores/prestadores de serviços terceirizados, definindo prioridades e garantindo qualidade e segurança nos prazos estabelecidos. \nConformidade & Qualidade: Garantir o alinhamento com todas as normas técnicas, legislações vigentes e auditorias de infraestrutura. \nGestão Orçamentária e KPIs: Gerenciar o orçamento de manutenção predial, acompanhando indicadores de disponibilidade (KPIs/SLAs) e eficiência no consumo de recursos (água, energia). \nMelhoria Contínua: Identificar e gerenciar riscos prediais, conduzindo projetos de modernização, expansão e planos de contigencia"
  },
  {
   "id": "636490112470025796",
@@ -1232,11 +1172,9 @@
   "data_coleta": "2026-10-08T19:36:20.374Z",
   "perfil": "infraestrutura",
   "habilidades": [
-   "itsm",
    "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
-   "itsm",
    "suporte_tecnico"
   ],
   "texto": "Técnico de Suporte - Campo.\nTécnico de Suporte - Campo \n?? Tipo de oportunidade: CLT\n?? Modelo: Presencial / atuação em campo\n?? Local de atuação: Manaus/AM e região\n?? Horário: Segunda a sexta-feira, das 08h30 as 17h30\nResponsabilidades e Atribuições\nAtender chamados técnicos em campo, conforme direcionamento da operação IBM;\nRealizar instalação, manutenção, diagnóstico, configuração e substituição de equipamentos de TI;\nAtuar em atendimentos de hardware, periféricos, desktops, notebooks, impressoras e demais equipamentos contemplados pelo contrato;\nCumprir os SLAs contratados, priorizando chamados de acordo com criticidade e prazo ;\nIdentificar necessidade de peça, recurso adicional ou novo atendimento e comunicar imediatamente à operação.\nQualificações e Requisitos\nExperiência com atendimento técnico de campo mínima comprovada de 2 anos;\nDisponibilidade para deslocamentos;\nOrganização para controle de chamados e prazos;\nCNH válida e disponibilidade para utilização de veículo, conforme necessidade da operação;\nRemuneração e Benefícios\n• Salário: R$ 2.450,00\n• Vale Refeição : R$21,00 \n• Cartão flexível: R$ 300,00;\n• Reembolso - R$ 0,95 de KM\n• Convênio médico\n• Plano odontológico \n• Descontos com faculdade Unyleya (Graduação e Pós).\n• Seguro de Vida\nFormação Acadêmica:\nNão informado\nSalário:\n2000\nCargo:\nOutros\nEmpresa:\n3am it\nSuporte técnico, manutenção e outros serviços em tecnologia da informação.\nRamo:\nInformática/ Tecnologia\n (EJ)"
@@ -1353,12 +1291,10 @@
   "habilidades": [
    "comunicacao",
    "erp_sistemas",
-   "office",
-   "sistemas_embarcados"
+   "office"
   ],
   "habilidades_tecnicas": [
-   "erp_sistemas",
-   "sistemas_embarcados"
+   "erp_sistemas"
   ],
   "texto": "Programa de Estágio - ELSYS - Manaus.\nPrograma de Estágio ELSYS A ELSYS está com oportunidade de estágio para atuar nas áreas de planejamento, operações e logística . Apoio no controle de disponibilidade de materiais (Protheus e Excel) Acompanhamento do plano de produção Análise de inventários, movimentações e relatórios Suporte ao time operacional e followup com áreas, clientes e transportadores Requisitos Estar cursando Engenharia de Produção, Administração, Tecnologia da Informação ou áreas correlatas. Conhecimento intermediário em Excel . Perfil analítico, organizado, proativo e com boa comunicação. O que oferecemos Vivência prática em rotinas estratégicas de planejamento e operações Desenvolvimento técnico e comportamental Acompanhamento e aprendizado com profissionais experientes Oportunidade de crescimento dentro da companhia Beneficios Plano de saúde Plano odontológico Vale transporte Vale refeição Fretado Day Off Venha fazer parte do Programa de Estágio ELSYS!\nFormação Acadêmica:\nNão informado\nSalário:\nA combinar\nCargo:\nEstagiário\nEmpresa:\nElsys\nIndústria e comércio de aparelhos eletroeletrônicos.\nRamo:\nEletrônica/ Eletroeletrônica/ Eletrodomésticos\n (EJ)"
  },
@@ -1455,7 +1391,6 @@
   "data_coleta": "2026-10-08T19:27:45.371Z",
   "perfil": "corporativo",
   "habilidades": [
-   "abap",
    "comunicacao",
    "dev_software",
    "erp_sistemas",
@@ -1468,7 +1403,6 @@
    "suporte_tecnico"
   ],
   "habilidades_tecnicas": [
-   "abap",
    "dev_software",
    "erp_sistemas",
    "itsm",
@@ -1683,7 +1617,6 @@
    "html_css",
    "ingles",
    "iot",
-   "itsm",
    "nodejs",
    "nosql",
    "python",
@@ -1702,7 +1635,6 @@
    "estruturas_dados",
    "html_css",
    "iot",
-   "itsm",
    "nodejs",
    "nosql",
    "python",
@@ -1781,7 +1713,6 @@
    "metodos_ageis",
    "seguranca_informacao",
    "sgbd",
-   "sistemas_embarcados",
    "sql",
    "testes_software"
   ],
@@ -1801,7 +1732,6 @@
    "metodos_ageis",
    "seguranca_informacao",
    "sgbd",
-   "sistemas_embarcados",
    "sql",
    "testes_software"
   ],
@@ -1933,11 +1863,9 @@
    "comunicacao",
    "devops",
    "erp_sistemas",
-   "itsm",
    "negocios_processos",
    "redes",
    "seguranca_informacao",
-   "sistemas_embarcados",
    "sistemas_operacionais",
    "suporte_tecnico",
    "sustentabilidade",
@@ -1946,10 +1874,8 @@
   "habilidades_tecnicas": [
    "devops",
    "erp_sistemas",
-   "itsm",
    "redes",
    "seguranca_informacao",
-   "sistemas_embarcados",
    "sistemas_operacionais",
    "suporte_tecnico",
    "windows_server"

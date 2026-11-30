@@ -2786,17 +2786,6 @@
     "termos": [
      "orientado a objetos"
     ]
-   },
-   {
-    "skill": "automacao_industrial",
-    "ocorrencias": 1,
-    "camadas": [
-     "exata"
-    ],
-    "escore_max": 1.0,
-    "termos": [
-     "robótica"
-    ]
    }
   ],
   "evidencias": [
@@ -2823,12 +2812,6 @@
     "inicio": 213,
     "fim": 230,
     "termo": "linguagens Script"
-   },
-   {
-    "skill": "automacao_industrial",
-    "inicio": 243,
-    "fim": 251,
-    "termo": "robótica"
    }
   ]
  },

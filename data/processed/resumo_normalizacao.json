@@ -2,45 +2,45 @@
  "limiar_fuzzy": 0.87,
  "habilidades_na_ontologia": 76,
  "categorias": 9,
- "sinonimos": 1169,
+ "sinonimos": 1168,
  "decisoes": {
-  "exata": 1587,
-  "nao_resolvido": 1868,
+  "exata": 1560,
+  "nao_resolvido": 1812,
   "fuzzy": 8
  },
  "vagas_brutas": 91,
- "vagas_aceitas": 67,
+ "vagas_aceitas": 65,
  "vagas_descartadas": {
-  "não-TI": 20,
+  "não-TI": 22,
   "duplicada (título, empresa)": 4
  },
  "vagas_por_perfil": {
   "corporativo": 6,
   "desenvolvimento": 24,
-  "infraestrutura": 24,
+  "infraestrutura": 22,
   "industria": 7,
   "dados_ia": 6
  },
- "arestas_ensina": 64,
- "arestas_exige": 517,
- "habilidades_ensinadas": 37,
- "habilidades_demandadas": 70,
+ "arestas_ensina": 63,
+ "arestas_exige": 490,
+ "habilidades_ensinadas": 36,
+ "habilidades_demandadas": 69,
  "cobertura_RNF18_vagas": {
   "freq_minima": 2,
-  "termos_elegiveis": 75,
-  "termos_resolvidos": 64,
-  "cobertura": 0.8533,
+  "termos_elegiveis": 74,
+  "termos_resolvidos": 63,
+  "cobertura": 0.8514,
   "nao_resolvidos_elegiveis": [
    "am",
    "clt",
    "ej",
-   "hvac",
    "ids",
    "ips",
    "lgbti+",
    "plr",
    "ppr",
    "sidiers",
+   "sla",
    "ti"
   ]
  },
@@ -70,10 +70,6 @@
    11
   ],
   [
-   "ramo",
-   11
-  ],
-  [
    "ej",
    11
   ],
@@ -90,7 +86,7 @@
    10
   ],
   [
-   "am",
+   "ramo",
    10
   ],
   [
@@ -102,28 +98,32 @@
    9
   ],
   [
-   "local de trabalho",
+   "am",
    9
+  ],
+  [
+   "informatica",
+   9
+  ],
+  [
+   "etc",
+   8
+  ],
+  [
+   "idioma",
+   8
+  ],
+  [
+   "local de trabalho",
+   8
   ],
   [
    "manaus",
-   9
+   8
   ],
   [
    "efetivo clt",
-   9
-  ],
-  [
-   "jornada",
-   9
-  ],
-  [
-   "periodo integral",
-   9
-  ],
-  [
-   "area e especializacao profissional",
-   9
+   8
   ]
  ]
 }

@@ -32,6 +32,28 @@ export function renderMercado() {
 
 /** Parcela dos requisitos da vaga que o estudante já cobre. */
 const aderenciaVaga = (v, dom) => (v.skills.length ? v.skills.filter((s) => dom.has(s)).length / v.skills.length : 0);
+const atendidos = (v, dom) => v.skills.filter((s) => dom.has(s)).length;
+
+const DIA = 864e5;
+/** Data de publicação aproximada (ms): a exata, ou a relativa à coleta ("há 3 dias", "há +30 dias"). */
+function publicadaEm(v) {
+  if (v.publicada) return Date.parse(v.publicada);
+  const m = /(\+?)(\d+)\s+dia/.exec(v.publicada_relativa || '');
+  const coleta = Date.parse(COLETA.data);
+  return m && coleta ? coleta - (Number(m[2]) + (m[1] ? 1 : 0)) * DIA : -Infinity;
+}
+
+/** "publicada em 10/06/2025" ou "publicada 3 dias antes da coleta". */
+function textoPublicacao(v) {
+  if (v.publicada) return `publicada em ${dataCurta(v.publicada)}`;
+  const m = /(\+?)(\d+)\s+dia/.exec(v.publicada_relativa || '');
+  if (!m) return '';
+  const n = Number(m[2]);
+  return `publicada ${m[1] ? 'mais de ' : ''}${n} ${n === 1 ? 'dia' : 'dias'} antes da coleta`;
+}
+
+/** Anúncio publicado mais de um ano antes da coleta: o portal ainda listava, mas pode já ter sido encerrado. */
+const antigo = (v) => v.publicada && Date.parse(COLETA.data) - Date.parse(v.publicada) > 365 * DIA;
 
 function selo(nome, tem) {
   return `<span class="chip-s${tem ? '' : ' neutro'}">${tem ? VISTO : ''}${esc(nome)}${tem ? '<span class="sr"> (você tem)</span>' : ''}</span>`;
@@ -46,8 +68,11 @@ function renderJobs() {
     const texto = `${v.cargo} ${v.empresa} ${v.skills.join(' ')}`.toLowerCase();
     return nivelOk && areaOk && (!q || texto.includes(q));
   });
-  if (S.analisado) lista = lista.slice().sort((a, b) => aderenciaVaga(b, dom) - aderenciaVaga(a, dom));
-  el('jobsCount').textContent = `${lista.length} de ${vagas.length} vagas${S.analisado ? ' · as mais próximas do seu perfil primeiro' : ''}`;
+  // sem perfil: as mais recentes primeiro; com perfil: as mais próximas, desempatando por requisitos atendidos
+  lista = lista.slice().sort(S.analisado
+    ? (a, b) => aderenciaVaga(b, dom) - aderenciaVaga(a, dom) || atendidos(b, dom) - atendidos(a, dom) || publicadaEm(b) - publicadaEm(a)
+    : (a, b) => publicadaEm(b) - publicadaEm(a));
+  el('jobsCount').textContent = `${lista.length} de ${vagas.length} vagas · ${S.analisado ? 'as mais próximas do seu perfil primeiro' : 'as mais recentes primeiro'}`;
   const host = el('jobs');
   if (!lista.length) {
     host.innerHTML = vazio('info', 'Nenhuma vaga encontrada', 'Tente outro cargo, empresa, área ou nível.');
@@ -56,15 +81,17 @@ function renderJobs() {
   const visiveis = lista.slice(0, limite);
   host.innerHTML = visiveis.map((v) => {
     const pc = Math.round(aderenciaVaga(v, dom) * 100);
+    const tem = atendidos(v, dom);
     const nivel = v.niveis.length ? v.niveis.join('/') : '';
-    const meta = [v.empresa, nivel, v.modalidade].filter(Boolean);
+    const meta = [v.empresa, nivel, v.modalidade, textoPublicacao(v)].filter(Boolean);
     // as competências que o estudante tem vêm primeiro; o resto fica resumido em "+N"
     const skills = v.skills.slice().sort((a, b) => Number(dom.has(b)) - Number(dom.has(a)));
     const extra = skills.length - MAX_SELOS;
     return '<article class="job">'
       + '<div class="job-h">'
-        + `<div><h3>${esc(v.cargo)}</h3><p class="co">${meta.map(esc).join(' · ')}</p></div>`
-        + (S.analisado ? `<span class="match ${pc >= 60 ? 'hi' : (pc >= 30 ? 'md' : 'lo')}" title="Você já tem ${pc}% do que esta vaga pede">${pc}% compatível</span>` : '')
+        + `<div><h3>${esc(v.cargo)}</h3><p class="co">${meta.map(esc).join(' · ')}${antigo(v) ? ' <span class="tag tag-amber">anúncio antigo</span>' : ''}</p></div>`
+        // "1 de 1" deixa claro quando um 100% vem de uma vaga com um requisito só
+        + (S.analisado && v.skills.length ? `<span class="match ${pc >= 60 ? 'hi' : (pc >= 30 ? 'md' : 'lo')}" title="Você já tem ${pc}% do que esta vaga pede">${tem} de ${v.skills.length} ${v.skills.length === 1 ? 'requisito' : 'requisitos'}</span>` : '')
       + '</div>'
       + `<div class="chips">${skills.slice(0, MAX_SELOS).map((s) => selo(s, dom.has(s))).join('')}`
         + skills.slice(MAX_SELOS).map((s) => selo(s, dom.has(s)).replace('class="chip-s', 'hidden class="chip-s extra')).join('')

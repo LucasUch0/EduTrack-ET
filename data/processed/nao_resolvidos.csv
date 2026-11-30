@@ -5,26 +5,25 @@ cargo,14
 requisitos,13
 nao informado,11
 empresa,11
-ramo,11
 ej,11
 desejavel,10
 desejaveis,10
 a combinar,10
-am,10
+ramo,10
 principais atividades,9
 diferencial,9
-local de trabalho,9
-manaus,9
-efetivo clt,9
-jornada,9
-periodo integral,9
-area e especializacao profissional,9
+am,9
 informatica,9
-nivel hierarquico,9
 etc,8
 idioma,8
+local de trabalho,8
+manaus,8
+efetivo clt,8
+jornada,8
+periodo integral,8
+area e especializacao profissional,8
+nivel hierarquico,8
 idiomas,7
-operacional,7
 ensino medio completo,7
 beneficios,7
 instalacao,7
@@ -42,6 +41,7 @@ a unibrad,6
 maes,6
 testes,6
 manutencao,6
+operacional,6
 tipo de contrato,6
 engenharia da computacao,6
 formacao,6
@@ -52,7 +52,6 @@ jira,5
 sidiers,5
 ja estamos em campinas,5
 manaus e recife,5
-escolaridade,5
 clt,5
 vale refeicao,5
 tecnico,5
@@ -68,8 +67,8 @@ az 204,4
 confluence,4
 como,4
 email removido,4
+escolaridade,4
 jornada de trabalho,4
-vale transporte,4
 observacao,4
 junto ao curriculo,4
 informatica/ tecnologia,4
@@ -91,13 +90,13 @@ nivel,3
 00 as 17,3
 com disponibilidade para viagens/plantoes,3
 medico na empresa,3
+vale transporte,3
 responsabilidades da posicao,3
 obrigatorios para a posicao,3
 habilitacao categoria b,3
 desenvolver,3
 testador a,3
 quando aplicavel,3
-tecnicos,3
 notebooks,3
 ciencia da computacao,3
 raca,3
@@ -131,7 +130,7 @@ projetar,2
 supervisor,2
 temporario,2
 industrial,2
-engenharia mecanica,2
+tecnicos,2
 sistemas,2
 conhecimentos,2
 assistencia medica,2
@@ -139,6 +138,7 @@ computadores,2
 health data lab,2
 remote,2
 structured cabling,2
+sla,2
 mapear,2
 estagiario de software,2
 engenharias ou areas afins,2
@@ -170,30 +170,18 @@ transparencia,2
 inovacao,2
 valorizacao,2
 crenca,2
-obrigatorios,2
 design,2
-eletrica,2
 garantindo disponibilidade,2
 diagnosticos de falhas,2
 rede metro e radio,2
 atendimento ao cliente,2
-habilidades,2
 ppr,2
-?? local de atuacao,2
-?? horario,2
-segunda a sexta feira,2
-construcao,2
 analista,2
 presencial,2
 backup e recuperacao,2
 certificacoes,2
 realizar testes de funcionamento,2
-experiencia,2
 tecnico de suporte,2
-e qualificacoes,2
-hvac,2
-hidraulica,2
-responsabilidades e atribuicoes,2
 saude,2
 matematica,2
 pos graduacao,2
@@ -398,6 +386,7 @@ eletro erosao a fio,1
 eletro erosao a penetracao,1
 furadeiras,1
 retificas,1
+solda e serras,1
 realizar setup de maquinas,1
 tpm,1
 manutencao produtiva total,1
@@ -423,6 +412,7 @@ acesso e engenharia,1
 tecnico de dados,1
 bridget,1
 dslam,1
+engenharia mecanica,1
 como iso 9001,1
 tambem e um diferencial,1
 avaliando tempos e metodos,1
@@ -469,6 +459,7 @@ client ownership,1
 lead client onboarding,1
 scoping calls,1
 and technical review meetings,1
+manage sla commitments,1
 report on delivery status,1
 project & ticket management,1
 create,1
@@ -605,6 +596,7 @@ visao de produto,1
 e no cliente,1
 empatia com cliente,1
 empresa de rh,1
+obrigatorios,1
 lideranca de equipes comprovada,1
 cnh categoria b,1
 acompanhar indicadores de produtividade,1
@@ -649,6 +641,7 @@ screening,1
 collaborative problem solving,1
 cp team,1
 cursando engenharia,1
+eletrica,1
 computacao,1
 software,1
 executar testes,1
@@ -669,6 +662,7 @@ sistemas retificadores,1
 fontes de corrente continua,1
 equipamentos de transmissao,1
 assistente,1
+habilidades,1
 iniciativa,1
 relacionamento com o cliente,1
 comunicacao interpessoal,1
@@ -707,21 +701,9 @@ regiao de atuacao,1
 engenharia eletrica,1
 analisar projetos de sistemas,1
 inovacao tecnologica,1
+robotica,1
 autocad,1
 pneumatica,1
-vargem grande,1
-necessario disponibilidade para viagens,1
-das 08h00 as 17h48,1
-1h de almoco,1
-?? contratacao clt,1
-?? salario,1
-va,1
-vr,1
-vt,1
-?? atividades,1
-curso tecnico completo,1
-registro no cft,1
-cnh valida,1
 manutencao preventiva e corretiva,1
 manutencao de smartphones,1
 procuramos um,1
@@ -752,6 +734,7 @@ zelar pelos equipamentos,1
 ferramentas e materiais utilizados,1
 eletroeletronica,1
 sistemas de transmissao,1
+experiencia,1
 informacoes da vaga,1
 horario,1
 09h00 as 18h48,1
@@ -760,28 +743,6 @@ estagio,1
 administracao publica / atend,1
 a cliente / contabilidade,1
 contabilidade ou areas correlatas,1
-supervisor de infraestrutura,1
-missao do cargo,1
-crea ativo,1
-ativo,1
-solida experiencia,1
-acima de 6 anos,1
-avancado em instalacoes eletricas,1
-automacao predial,1
-gestao,1
-lideranca de equipes tecnicas,1
-/ desejaveis,1
-registro ativo no crea,1
-cmms,1
-gestao da manutencao,1
-hvac/climatizacao,1
-mecanica e automacao,1
-lideranca de equipes,1
-conformidade & qualidade,1
-acompanhando indicadores de disponibilidade,1
-agua,1
-energia,1
-conduzindo projetos de modernizacao,1
 somos a ambar energia,1
 no nosso portfolio,1
 temos unidades hidreletricas,1
@@ -823,12 +784,17 @@ garantindo interfaces dinamicas,1
 e nao relacionais,1
 ?? tipo de oportunidade,1
 ?? modelo,1
+?? local de atuacao,1
 manaus/am e regiao,1
+?? horario,1
+segunda a sexta feira,1
 das 08h30 as 17h30,1
+responsabilidades e atribuicoes,1
 ibm,1
 realizar instalacao,1
 diagnostico,1
 desktops,1
+cumprir os slas contratados,1
 identificar necessidade de peca,1
 qualificacoes e requisitos,1
 disponibilidade para deslocamentos,1
@@ -892,11 +858,13 @@ buscamos um candidato proativo,1
 no manpowergroup,1
 manpowergroup,1
 aqui,1
+e qualificacoes,1
 eletroeletronica ou areas correlatas,1
 capacitores,1
 diodos,1
 transistores e circuitos integrados,1
 manuais e diagramas,1
+construcao,1
 operacoes e logistica,1
 perfil analitico,1
 organizado,1
@@ -927,12 +895,12 @@ sw development,1
 pos graduacao na area,1
 systems management,1
 sustentacao e evolucao,1
-tlpp,1
 integracoes e melhorias sistemicas,1
 relatorios executivos e apresentacoes,1
 solidos nos modulos contabil,1
 financeiro,1
 compras,1
+slas,1
 gestao de demandas,1
 escopo,1
 qualidade e orcamento,1
@@ -1053,6 +1021,7 @@ especialista de ti industrial,1
 gerenciar servidores,1
 storage,1
 coordenar parceiros,1
+acompanhando slas e entregas,1
 pacote completo de beneficios,1
 100% presencial em manaus/am,1
 fornecedores,1

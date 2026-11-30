@@ -30,7 +30,7 @@
       <svg class="i ic-moon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
     </button>
     <button class="round-btn" id="a11yBtn" aria-pressed="false" aria-label="Reduzir animações" title="Reduzir animações">
-      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="10" y1="8.5" x2="10" y2="15.5"/><line x1="14" y1="8.5" x2="14" y2="15.5"/></svg>
     </button>
     <button class="round-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Menu">
       <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -82,6 +82,7 @@
     <div class="view-head">
       <h1 id="t-perfil">Quais disciplinas você já concluiu?</h1>
       <p>Marque as que você já fez. Nada fica gravado: a seleção some quando você fecha a aba.</p>
+      <p class="nota-fina" id="pickCobertura"></p>
     </div>
     <div class="panel">
       <div class="panel-head">
@@ -93,6 +94,7 @@
         <div class="inline-sel ate-sel">
           <label for="ateSel">Marcar tudo até o</label>
           <select id="ateSel"><option value="">escolha</option></select>
+          <button type="button" class="linkbtn" id="ateDesfazer" hidden>Desfazer</button>
         </div>
       </div>
       <div class="panel-body" id="pickHost"></div>
@@ -198,11 +200,11 @@
         <summary>Ajustes</summary>
         <div class="tri-adv-b">
           <div>
-            <p class="sec-t" id="modeloLbl">Como escolher as disciplinas</p>
+            <p class="sec-t" id="modeloLbl">Método de IA para desempatar</p>
             <div class="pills" id="modeloPills" role="group" aria-labelledby="modeloLbl"></div>
           </div>
           <div>
-            <label class="sec-t" for="kSel" style="display:block">Quantas disciplinas mostrar</label>
+            <label class="sec-t" for="kSel" style="display:block">Tamanho da trilha (máximo de disciplinas)</label>
             <select id="kSel" class="inp" style="width:auto;min-width:150px;height:40px">
               <option value="1">1</option><option value="3">3</option><option value="5" selected>5</option><option value="10">10</option>
             </select>
@@ -245,7 +247,7 @@
       <div id="complHost"></div>
 
       <details class="mini-fold">
-        <summary>Dá para confiar nesta recomendação?</summary>
+        <summary>Como esta trilha foi montada?</summary>
         <div id="acertoHost"></div>
         <p class="nota-fina">Calculada pelo serviço em <span class="mono" id="triTempo">0 ms</span>.</p>
       </details>
@@ -278,7 +280,7 @@
     </div>
 
     <details class="panel fold">
-      <summary class="panel-head"><div><h2>Cobertura por área</h2><p>Quantas das competências pedidas em cada área aparecem em alguma ementa</p></div><span class="fold-ic" aria-hidden="true"></span></summary>
+      <summary class="panel-head"><div><h2>Cobertura por categoria de competência</h2><p>Quantas das competências pedidas em cada categoria aparecem em alguma ementa (contagem simples, sem peso pelo número de vagas)</p></div><span class="fold-ic" aria-hidden="true"></span></summary>
       <div class="panel-body" style="padding:0"><div class="tbl-wrap" id="coCats"></div></div>
     </details>
 
@@ -307,18 +309,18 @@
         <ol class="como">
           <li><b>Leitura.</b> O sistema lê o conteúdo das disciplinas (ementas do PPC) e os anúncios de vaga e reconhece os conhecimentos citados, tratando "Python 3", "linguagem Python" e "python" como a mesma coisa. <span id="comoCob"></span></li>
           <li><b>Grafo.</b> Disciplinas, competências e vagas viram um grafo: a disciplina <i>ensina</i> a competência, a vaga <i>pede</i> a competência.</li>
-          <li><b>IA.</b> Dois métodos estimam o quanto cada disciplina tem a ver com cada conhecimento: uma rede neural de grafos (GraphSAGE) e uma comparação de textos (TF-IDF). O que acertou mais nos testes escolhe a trilha; a rede neural também sugere uma disciplina de apoio para conhecimentos que nenhuma disciplina ensina.</li>
+          <li><b>IA.</b> Dois métodos estimam o quanto cada disciplina tem a ver com cada conhecimento: uma rede neural de grafos (GraphSAGE) e uma comparação de textos (TF-IDF). A trilha é escolhida pelo que as ementas ensinam e as vagas pedem; o método que acertou mais nos testes só desempata entre disciplinas de ganho igual. A rede neural também sugere uma disciplina de apoio para conhecimentos que nenhuma disciplina ensina.</li>
         </ol>
-        <p class="nota-fina">Para auditoria, o vocabulário completo e cada decisão da normalização estão disponíveis na <a class="linkbtn" href="docs" target="_blank" rel="noopener">documentação da API<span class="sr"> (abre em nova aba)</span></a> e em <a class="linkbtn" href="api/ontologia" download="ontologia-edutrack.json">ontologia (JSON)</a>.</p>
+        <p class="nota-fina">Para auditoria, o vocabulário completo e cada decisão da normalização estão disponíveis na <a class="linkbtn" href="docs" target="_blank" rel="noopener">documentação da API<span class="sr"> (abre em nova aba)</span></a> (requer internet) e em <a class="linkbtn" href="api/ontologia" download="ontologia-edutrack.json">ontologia (JSON)</a>.</p>
       </div>
       <details class="fold-in" id="redeCompleta">
-        <summary><span><b>Ver a rede completa</b><span class="adv-d">Todas as disciplinas e competências do grafo, com as ligações das ementas e as sugestões da IA</span></span><span class="fold-ic" aria-hidden="true"></span></summary>
+        <summary><span><b>Ver a rede</b><span class="adv-d">As competências mais pedidas e as disciplinas ligadas a elas, com as ligações das ementas e as sugestões da IA; escolha uma disciplina ou competência para ver todas as ligações dela</span></span><span class="fold-ic" aria-hidden="true"></span></summary>
         <div class="panel-body">
           <div class="filters">
       <label for="graphCat" class="sr">Categoria</label>
       <select id="graphCat"><option value="todas">Todas as categorias</option></select>
       <label for="graphFocus" class="sr">Centralizar em</label>
-      <select id="graphFocus"><option value="">Rede completa (sem foco)</option></select>
+      <select id="graphFocus"><option value="">Visão geral (competências mais pedidas)</option></select>
       <button class="pill" id="predBtn" aria-pressed="true">Sugestões da IA (GNN)</button>
       <button class="pill" id="tableBtn" aria-pressed="false" aria-controls="graphTable">Ver como tabela</button>
     </div>
